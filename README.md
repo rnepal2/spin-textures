@@ -35,10 +35,10 @@ The reported lattice charge uses oriented triangle solid angles for neighboring 
 $\mathbf a$, $\mathbf b$, and $\mathbf c$:
 
 $$
-\Omega_\triangle = 2\operatorname{atan2}\!\left[
-\mathbf a\cdot(\mathbf b\times\mathbf c),\,
+\Omega_\triangle = 2\,\mathrm{atan2}\left(
+\mathbf a\cdot(\mathbf b\times\mathbf c),
 1+\mathbf a\cdot\mathbf b+\mathbf b\cdot\mathbf c+\mathbf c\cdot\mathbf a
-\right],
+\right),
 \qquad
 Q_\Omega=\frac{1}{4\pi}\sum_\triangle\Omega_\triangle.
 $$

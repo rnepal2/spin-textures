@@ -169,17 +169,26 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   await polarityControl.getByRole('button').nth(1).click()
   await expect(page.locator('.specimen-status')).toContainText('Q 1.000')
 
-  await page.getByRole('link', { name: /Antiskyrmion opposite winding/ }).click()
+  await Promise.all([
+    page.waitForURL(/#\/explore\/antiskyrmion$/),
+    page.getByRole('link', { name: /Antiskyrmion opposite winding/ }).click(),
+  ])
   await expect(page.locator('h1').first()).toContainText('Antiskyrmion')
   await expect(page.locator('.specimen-status')).toContainText('Q -1.000')
 
-  await page.locator('.topbar-nav').getByRole('link', { name: 'Compare' }).click()
+  await Promise.all([
+    page.waitForURL(/#\/compare$/),
+    page.locator('.topbar-nav').getByRole('link', { name: 'Compare' }).click(),
+  ])
   await expect(page.locator('.bar-row')).toHaveCount(2)
   await page.getByRole('button', { name: /Meron/ }).click()
   await expect(page.locator('.bar-row')).toHaveCount(2)
   await expect(page.locator('.compare-slots')).toContainText('Meron')
 
-  await page.locator('.topbar-nav').getByRole('link', { name: 'Methods' }).click()
+  await Promise.all([
+    page.waitForURL(/#\/methodology$/),
+    page.locator('.topbar-nav').getByRole('link', { name: 'Methods' }).click(),
+  ])
   await expect(page.locator('h1').first()).toContainText('Spin texture methods')
   await expect(page.locator('.katex').first()).toBeVisible()
   await expect(page.locator('.reference-shelf')).toHaveCount(1)

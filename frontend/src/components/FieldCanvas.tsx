@@ -159,7 +159,6 @@ function buildArrows(state: ViewerState, grid: SpinGrid, compact: boolean, visib
   const radialSegments = compact ? 6 : 8
   const shaftGeometry = new THREE.CylinderGeometry(1, 1, 1, radialSegments, 1, true)
   const headGeometry = new THREE.ConeGeometry(1, 1, radialSegments + 2, 1)
-  const tipGeometry = new THREE.SphereGeometry(1, compact ? 7 : 9, compact ? 5 : 7)
   const shaftMaterial = new THREE.MeshMatcapMaterial({
     matcap: ARROW_MATCAP,
     toneMapped: false,
@@ -169,16 +168,10 @@ function buildArrows(state: ViewerState, grid: SpinGrid, compact: boolean, visib
     toneMapped: false,
     vertexColors: true,
   })
-  const tipMaterial = new THREE.MeshBasicMaterial({
-    toneMapped: false,
-    vertexColors: true,
-  })
   const shafts = new THREE.InstancedMesh(shaftGeometry, shaftMaterial, samples.length)
   const heads = new THREE.InstancedMesh(headGeometry, headMaterial, samples.length)
-  const tips = new THREE.InstancedMesh(tipGeometry, tipMaterial, samples.length)
   shafts.name = 'spin-shafts'
   heads.name = 'spin-heads'
-  tips.name = 'spin-tip-highlights'
 
   const dummy = new THREE.Object3D()
   const direction = new THREE.Vector3()
@@ -210,27 +203,18 @@ function buildArrows(state: ViewerState, grid: SpinGrid, compact: boolean, visib
     dummy.updateMatrix()
     heads.setMatrixAt(index, dummy.matrix)
 
-    dummy.position.copy(base).addScaledVector(direction, shaftLength + headLength * 0.82)
-    dummy.scale.setScalar(headRadius * 0.52)
-    dummy.updateMatrix()
-    tips.setMatrixAt(index, dummy.matrix)
-
     const color = spinColor(spin)
     shafts.setColorAt(index, color)
     heads.setColorAt(index, color.clone().offsetHSL(0, 0.02, 0.08))
-    tips.setColorAt(index, color.clone().offsetHSL(0, 0.04, 0.16))
   })
 
   shafts.instanceMatrix.needsUpdate = true
   heads.instanceMatrix.needsUpdate = true
-  tips.instanceMatrix.needsUpdate = true
   if (shafts.instanceColor) shafts.instanceColor.needsUpdate = true
   if (heads.instanceColor) heads.instanceColor.needsUpdate = true
-  if (tips.instanceColor) tips.instanceColor.needsUpdate = true
   shafts.computeBoundingSphere()
   heads.computeBoundingSphere()
-  tips.computeBoundingSphere()
-  state.arrowGroup.add(shafts, heads, tips)
+  state.arrowGroup.add(shafts, heads)
 }
 
 function setCamera(state: ViewerState, preset: CameraPreset) {
