@@ -1,0 +1,12 @@
+[project]
+name = "spin-textures"
+version = "0.1.0"
+description = "Analytic topological spin texture generators and topological charge calculators."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = []
+
+[tool.ruff]
+line-length = 100
+
