@@ -83,7 +83,7 @@ export const ATLAS: TextureMeta[] = [
     id: 'vortex',
     name: 'Vortex',
     shortName: 'Vortex',
-    expectedCharge: 'boundary-sensitive',
+    expectedCharge: 'Q*',
     chargeClass: 'circulation',
     boundary: 'circulating in-plane edge',
     summary: 'A swirling in-plane texture with an out-of-plane core.',

@@ -1682,6 +1682,7 @@
 }
 
 .texture-item {
+  position: relative;
   min-height: 63px;
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) auto;
@@ -1733,6 +1734,24 @@
   font-size: 9px;
   font-style: normal;
   white-space: nowrap;
+}
+
+.library-legend {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: auto;
+  padding: 10px 4px 2px;
+  border-top: 1px solid rgba(232, 231, 226, 0.1);
+  color: #85888a;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.library-legend strong {
+  color: #7aa2ff;
+  font-family: var(--mono);
+  font-size: 11px;
 }
 
 .texture-glyph {
@@ -2472,6 +2491,13 @@
   .texture-item em {
     display: none;
   }
+
+  .texture-item em.boundary-tag {
+    position: absolute;
+    right: 7px;
+    top: 8px;
+    display: block;
+  }
 }
 
 @media (max-width: 1120px) {
@@ -2494,6 +2520,12 @@
     align-items: center;
     gap: 10px;
     padding: 9px;
+  }
+
+  .library-legend {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding: 8px 4px 0;
   }
 
   .library-heading {

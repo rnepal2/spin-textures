@@ -211,10 +211,16 @@ export function ExplorePage({ id }: ObjectExplorerProps) {
                   <strong>{item.name}</strong>
                   <small>{item.chargeClass}</small>
                 </span>
-                <em>{item.expectedCharge}</em>
+                <em className={item.id === 'vortex' ? 'boundary-tag' : undefined}>
+                  {item.expectedCharge}
+                </em>
               </a>
             ))}
           </nav>
+          <div className="library-legend">
+            <strong>*</strong>
+            <span>Q depends on the boundary spin configuration.</span>
+          </div>
         </aside>
 
         <section className="specimen-panel">

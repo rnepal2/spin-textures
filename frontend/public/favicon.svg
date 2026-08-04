@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#111214"/>
-  <circle cx="32" cy="32" r="24" fill="#ff315d"/>
-  <circle cx="32" cy="32" r="17" fill="#f4f1ea"/>
-  <circle cx="32" cy="32" r="8" fill="#2478ff"/>
-  <g fill="none" stroke="#111214" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
-    <path d="M26 18h11l-3-3m3 3-3 3"/>
-    <path d="M46 26v11l3-3m-3 3-3-3"/>
-    <path d="M38 46H27l3 3m-3-3 3-3"/>
-    <path d="M18 38V27l-3 3m3-3 3 3"/>
-  </g>
-  <circle cx="32" cy="32" r="24" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"/>
+  <defs>
+    <radialGradient id="skyrmion" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e94255"/>
+      <stop offset="22%" stop-color="#e94255"/>
+      <stop offset="25%" stop-color="#f3f0e9"/>
+      <stop offset="45%" stop-color="#f3f0e9"/>
+      <stop offset="50%" stop-color="#2d61e7"/>
+      <stop offset="100%" stop-color="#2d61e7"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="28" fill="url(#skyrmion)" stroke="#ffffff" stroke-opacity=".24" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#ffffff" stroke-opacity=".56" stroke-width="1.5"/>
 </svg>

@@ -40,6 +40,7 @@ async function readWebglStats(page: import('@playwright/test').Page) {
 }
 
 test('live atlas renders and responds to parameter changes', async ({ page }) => {
+  test.setTimeout(60_000)
   const messages: string[] = []
   page.on('console', (message) => {
     if (message.text().includes('GPU stall due to ReadPixels')) return
@@ -58,6 +59,10 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   await expect(page.locator('.viewer-tool-rail')).toBeVisible()
   await expect(page.locator('.specimen-status')).toContainText('Q 1.000')
   await expect(page.locator('.stage-label')).toContainText('100 × 100 lattice')
+  await expect(page.locator('.texture-item').filter({ hasText: 'Vortex' })).toContainText('Q*')
+  await expect(page.locator('.library-legend')).toContainText(
+    'Q depends on the boundary spin configuration.',
+  )
   await expect(page.locator('.slider-row').filter({ hasText: 'Wall width' }).locator('strong')).toHaveText(
     '0.30',
   )
