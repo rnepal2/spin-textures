@@ -57,9 +57,13 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   await expect(page.locator('canvas[aria-label="Spin texture canvas"]').first()).toBeVisible()
   await expect(page.locator('.viewer-tool-rail')).toBeVisible()
   await expect(page.locator('.specimen-status')).toContainText('Q 1.000')
+  await expect(page.locator('.stage-label')).toContainText('100 × 100 lattice')
   await expect(page.locator('.slider-row').filter({ hasText: 'Wall width' }).locator('strong')).toHaveText(
     '0.30',
   )
+  await expect(
+    page.locator('.slider-row').filter({ hasText: 'Wall width' }).locator('input'),
+  ).toHaveAttribute('max', '0.5')
   const diagnosticsToggle = page.getByRole('button', { name: /Research diagnostics/ })
   await diagnosticsToggle.click()
   await expect(page.locator('.research-diagnostics-panel')).toContainText('Mesh convergence')
@@ -83,7 +87,7 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   }
   expect(state.schemaVersion).toBe(1)
   expect(state.model.id).toBe('skyrmion')
-  expect(state.grid.size).toBe(95)
+  expect(state.grid.size).toBe(100)
   expect(state.metrics.solidAngleQ).toBeGreaterThan(0.98)
   expect(state.diagnostics.energy.exchange).toBeGreaterThan(0)
   expect(state.diagnostics.energy.preferredDmi.length).toBeGreaterThan(0)
@@ -171,7 +175,7 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   await expect(page.locator('.compare-slots')).toContainText('Meron')
 
   await page.locator('.topbar-nav').getByRole('link', { name: 'Methods' }).click()
-  await expect(page.locator('h1').first()).toContainText('From spin field to winding number')
+  await expect(page.locator('h1').first()).toContainText('Spin texture methods')
   await expect(page.locator('.katex').first()).toBeVisible()
   await expect(page.locator('.reference-shelf')).toHaveCount(1)
   await expect(page.locator('.reference-shelf a')).toHaveCount(16)

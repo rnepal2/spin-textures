@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import unittest
 
-from spin_textures.models import TextureParams
-from spin_textures.textures import generate_texture
-from spin_textures.topology import compute_topology
+from src.models import TextureParams
+from src.textures import generate_texture
+from src.topology import compute_topology
 
 
 class TopologicalChargeTests(unittest.TestCase):
     def texture(self, kind: str):
-        grid = generate_texture(kind, TextureParams(), size=91, extent=1.35)
+        grid = generate_texture(kind, TextureParams(), size=100, extent=1.35)
         return grid, compute_topology(grid, extent=1.35).solid_angle_q
 
     def charge(self, kind: str) -> float:
@@ -30,7 +30,7 @@ class TopologicalChargeTests(unittest.TestCase):
         self.assertAlmostEqual(self.charge("bimeron"), 1.0, delta=0.25)
 
     def test_reversing_core_polarity_reverses_charge(self) -> None:
-        grid = generate_texture("skyrmion", TextureParams(polarity=-1), size=91, extent=1.35)
+        grid = generate_texture("skyrmion", TextureParams(polarity=-1), size=100, extent=1.35)
         self.assertAlmostEqual(compute_topology(grid, extent=1.35).solid_angle_q, -1.0, delta=0.2)
 
     def test_skyrmionium_is_topologically_trivial(self) -> None:

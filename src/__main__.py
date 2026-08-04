@@ -13,10 +13,10 @@ from .topology import compute_topology
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("kind", help="Texture kind, e.g. skyrmion or antiskyrmion")
-    parser.add_argument("--grid", type=int, default=101)
+    parser.add_argument("--grid", type=int, default=100)
     parser.add_argument("--extent", type=float, default=1.35)
     parser.add_argument("--radius", type=float, default=0.48)
-    parser.add_argument("--wall-width", type=float, default=0.16)
+    parser.add_argument("--wall-width", type=float, default=0.3)
     args = parser.parse_args()
 
     params = TextureParams(radius=args.radius, wall_width=args.wall_width)
@@ -41,4 +41,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

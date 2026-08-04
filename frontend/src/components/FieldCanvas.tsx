@@ -7,7 +7,7 @@ import { useCanvasSize } from '../hooks/useCanvasSize'
 import { clamp } from '../sim/vector'
 
 export type FieldViewMode = 'spin' | 'magnetization' | 'density'
-export type CameraPreset = 'oblique' | 'top' | 'side'
+export type CameraPreset = 'oblique' | 'top'
 
 type FieldCanvasProps = {
   grid: SpinGrid
@@ -238,9 +238,6 @@ function setCamera(state: ViewerState, preset: CameraPreset) {
   if (preset === 'top') {
     state.camera.position.set(0.001, 7.8, 0.001)
     state.camera.up.set(0, 0, -1)
-    state.controls.target.set(0, 0, 0)
-  } else if (preset === 'side') {
-    state.camera.position.set(0, 1.25, 7.6)
     state.controls.target.set(0, 0, 0)
   } else {
     state.camera.position.set(4.8, 4.35, 5.7)

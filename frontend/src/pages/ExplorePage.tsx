@@ -5,7 +5,6 @@ import {
   BookOpen,
   ChevronDown,
   Crosshair,
-  FlaskConical,
   Gauge,
   Layers3,
   Move3D,
@@ -53,7 +52,6 @@ const VIEW_TOOLS: Array<{
 const CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
   { id: 'oblique', label: 'Oblique' },
   { id: 'top', label: 'Top' },
-  { id: 'side', label: 'Side' },
 ]
 
 const INSPECTOR_TABS: Array<{
@@ -137,7 +135,7 @@ function ResearchInspector({
 export function ExplorePage({ id }: ObjectExplorerProps) {
   const meta = ATLAS_BY_ID[id]
   const { params, setParams, reset } = useTextureState(id)
-  const gridSize = 95
+  const gridSize = 100
   const grid = useMemo(() => generateTexture(id, params, gridSize), [gridSize, id, params])
   const metrics = useMemo(() => computeTopology(grid), [grid])
   const [viewMode, setViewMode] = useState<FieldViewMode>('spin')
@@ -217,10 +215,6 @@ export function ExplorePage({ id }: ObjectExplorerProps) {
               </a>
             ))}
           </nav>
-          <div className="library-note">
-            <FlaskConical size={15} />
-            <p>Every object opens in the same live laboratory with its own cited ansatz.</p>
-          </div>
         </aside>
 
         <section className="specimen-panel">

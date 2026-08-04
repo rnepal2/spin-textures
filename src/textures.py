@@ -181,7 +181,7 @@ def generate_texture(
     kind: str,
     params: TextureParams | None = None,
     *,
-    size: int = 101,
+    size: int = 100,
     extent: float = 1.35,
 ) -> list[list[Spin]]:
     if params is None:

@@ -163,7 +163,7 @@ function sampleSpin(kind: TextureId, x: number, y: number, params: TextureParams
 export function generateTexture(
   kind: TextureId,
   params: TextureParams,
-  size = 91,
+  size = 100,
   extent = 1.35,
 ): SpinGrid {
   const spins: Spin[] = []

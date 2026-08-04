@@ -28,7 +28,7 @@ const SLIDERS: Array<{
   format?: (value: number) => string
 }> = [
   { key: 'radius', label: 'Radius', min: 0.18, max: 0.82, step: 0.01 },
-  { key: 'wallWidth', label: 'Wall width', min: 0.04, max: 0.34, step: 0.01 },
+  { key: 'wallWidth', label: 'Wall width', min: 0.04, max: 0.5, step: 0.01 },
   {
     key: 'helicity',
     label: 'Helicity',

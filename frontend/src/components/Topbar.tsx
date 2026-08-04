@@ -1,4 +1,4 @@
-import { Activity, Atom, BookOpen, Columns3, Compass } from 'lucide-react'
+import { Atom, BookOpen, Columns3, Compass } from 'lucide-react'
 
 import type { Route } from '../types'
 
@@ -34,11 +34,6 @@ export function Topbar({ route }: { route: Route }) {
           )
         })}
       </nav>
-
-      <div className="topbar-status">
-        <Activity size={15} />
-        <span>analytic fields · live Q</span>
-      </div>
     </header>
   )
 }

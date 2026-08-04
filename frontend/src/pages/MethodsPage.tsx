@@ -80,13 +80,13 @@ export function MethodsPage() {
     <div className="methods-page">
       <header className="methods-heading">
         <div>
-          <span>Methods · convention locked</span>
-          <h1>From spin field to winding number</h1>
+          <span>Methods · analytic model</span>
+          <h1>Spin texture methods</h1>
+          <p>
+            Analytic unit-vector fields, lattice topology, and the numerical conventions used by
+            the interactive atlas.
+          </p>
         </div>
-        <p>
-          Analytic unit-vector fields, sampled on a square lattice. No LLG dynamics or energy
-          minimization.
-        </p>
       </header>
 
       <section className="ansatz-hero">
@@ -148,7 +148,7 @@ export function MethodsPage() {
       <section className="methods-pipeline" aria-label="Computation pipeline">
         {[
           [CircleDot, '01', 'Generate', 'analytic m(x,y)'],
-          [Grid3X3, '02', 'Sample', '95 × 95 lattice'],
+          [Grid3X3, '02', 'Sample', '100 × 100 lattice'],
           [Braces, '03', 'Differentiate', 'q(x,y) + local terms'],
           [Sigma, '04', 'Integrate', 'QΩ + QFD'],
         ].map(([Icon, number, title, detail]) => (

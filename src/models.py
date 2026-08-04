@@ -15,7 +15,7 @@ class Spin:
 @dataclass(frozen=True)
 class TextureParams:
     radius: float = 0.48
-    wall_width: float = 0.16
+    wall_width: float = 0.3
     helicity: float = 0.0
     polarity: int = 1
     vorticity: int = 1
@@ -24,4 +24,3 @@ class TextureParams:
     displacement_y: float = 0.0
     noise: float = 0.0
     background_tilt: float = 0.0
-
