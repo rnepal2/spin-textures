@@ -2,6 +2,8 @@
 
 Interactive static atlas for exploring analytic magnetic spin textures and their topological charge.
 
+**Live site:** [rnepal2.github.io/spin-textures](https://rnepal2.github.io/spin-textures/)
+
 The repository is split into two parts:
 
 - `src/spin_textures`: Python reference implementation for analytic textures and charge calculators.
