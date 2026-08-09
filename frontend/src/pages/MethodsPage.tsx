@@ -79,14 +79,8 @@ export function MethodsPage() {
   return (
     <div className="methods-page">
       <header className="methods-heading">
-        <div>
-          <span>Methods · analytic model</span>
-          <h1>Spin texture methods</h1>
-          <p>
-            Analytic unit-vector fields, lattice topology, and the numerical conventions used by
-            the interactive atlas.
-          </p>
-        </div>
+        <h1>How are spin textures created?</h1>
+        <p>Analytic spin fields, lattice topology, and the numerical conventions used in the atlas.</p>
       </header>
 
       <section className="ansatz-hero">

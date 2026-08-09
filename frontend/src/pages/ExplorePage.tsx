@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
-  ArrowLeftRight,
   Atom,
-  BookOpen,
   ChevronDown,
   Crosshair,
   Gauge,
@@ -171,23 +169,8 @@ export function ExplorePage({ id }: ObjectExplorerProps) {
   return (
     <div className="object-explorer studio-page">
       <header className="studio-heading">
-        <div>
-          <span className="studio-kicker">
-            Interactive spin specimen
-          </span>
-          <h1>{meta.name}</h1>
-          <p>{meta.explanation}</p>
-        </div>
-        <div className="heading-actions">
-          <a className="icon-link" href="#/compare">
-            <ArrowLeftRight size={16} />
-            Compare
-          </a>
-          <a className="icon-link" href="#/methodology">
-            <BookOpen size={16} />
-            Methods
-          </a>
-        </div>
+        <h1>{meta.name}</h1>
+        <p>{meta.explanation}</p>
       </header>
 
       <div className="studio-workspace">

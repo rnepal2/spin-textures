@@ -25,7 +25,7 @@ $$
 The continuum topological charge density and total charge are
 
 $$
-q(x,y)=\frac{1}{4\pi}\,\mathbf m\cdot
+q(x,y)=\frac{1}{4\pi}\mathbf m\cdot
 \left(\partial_x\mathbf m\times\partial_y\mathbf m\right),
 \qquad
 Q=\int q(x,y)\,dx\,dy.

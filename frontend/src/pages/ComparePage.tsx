@@ -45,16 +45,15 @@ export function ComparePage() {
 
   return (
     <div className="page-stack">
-      <div className="page-heading">
-        <p className="microcopy">Compare</p>
-        <h1>Two-texture comparison</h1>
+      <div className="page-heading compare-heading">
+        <h1>Compare two spin textures</h1>
         <p>
-          Pick exactly two analytic textures and compare their spin fields, density maps, charge
-          classes, boundary assumptions, and total winding numbers.
+          Choose two textures to compare their spin fields, charge density, boundaries, and total
+          charge.
         </p>
       </div>
 
-      <div className="compare-picker">
+      <section className="compare-picker" aria-label="Texture selection">
         <div className="compare-slots">
           {rows.map(({ meta, metrics }, index) => (
             <button
@@ -86,9 +85,15 @@ export function ComparePage() {
             )
           })}
         </div>
-      </div>
+      </section>
 
-      <Panel title="Charge contrast" eyebrow="solid-angle estimator">
+      <section className="charge-contrast" aria-labelledby="charge-contrast-title">
+        <header>
+          <h2 id="charge-contrast-title">Charge contrast</h2>
+          <span>
+            ΔQ B − A <strong>{qDelta.toFixed(3)}</strong>
+          </span>
+        </header>
         <div className="bar-chart compact-bars" role="img" aria-label="Topological charge bar chart">
           {rows.map(({ meta, metrics }) => {
             const value = metrics.solidAngleQ
@@ -107,12 +112,8 @@ export function ComparePage() {
               </div>
             )
           })}
-          <div className="delta-row">
-            <span>ΔQ B − A</span>
-            <strong>{qDelta.toFixed(3)}</strong>
-          </div>
         </div>
-      </Panel>
+      </section>
 
       <div className="compare-grid pair">
         {rows.map(({ meta, grid, metrics }, index) => (

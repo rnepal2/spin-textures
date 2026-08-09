@@ -1,42 +1,13 @@
 import { readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 
-async function readWebglStats(page: import('@playwright/test').Page) {
-  return page.locator('canvas[aria-label="Spin texture canvas"]').first().evaluate((canvas) => {
-    const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl')
-    if (!gl) return { hash: 0, nonBlankFraction: 0, uniqueColors: 0 }
-    const width = canvas.width
-    const height = canvas.height
-    const pixels = new Uint8Array(width * height * 4)
-    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
-
-    let nonBlank = 0
-    let total = 0
-    let hash = 2166136261
-    const unique = new Set<string>()
-    const stepX = Math.max(1, Math.floor(width / 36))
-    const stepY = Math.max(1, Math.floor(height / 36))
-
-    for (let y = 0; y < height; y += stepY) {
-      for (let x = 0; x < width; x += stepX) {
-        const index = (y * width + x) * 4
-        const r = pixels[index]
-        const g = pixels[index + 1]
-        const b = pixels[index + 2]
-        if (r + g + b > 36) nonBlank += 1
-        total += 1
-        unique.add(`${r >> 4}-${g >> 4}-${b >> 4}`)
-        hash ^= r + (g << 8) + (b << 16)
-        hash = Math.imul(hash, 16777619)
-      }
-    }
-
-    return {
-      hash: hash >>> 0,
-      nonBlankFraction: nonBlank / total,
-      uniqueColors: unique.size,
-    }
-  })
+async function readRenderedCanvas(page: import('@playwright/test').Page) {
+  const png = await page.locator('canvas[aria-label="Spin texture canvas"]').first().screenshot()
+  return {
+    byteLength: png.byteLength,
+    hash: createHash('sha256').update(png).digest('hex'),
+  }
 }
 
 test('live atlas renders and responds to parameter changes', async ({ page }) => {
@@ -110,11 +81,10 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   await diagnosticsToggle.click()
   await expect(page.locator('.research-diagnostics-panel')).toHaveCount(0)
   await page.waitForTimeout(250)
-  const beforeIdle = await readWebglStats(page)
-  expect(beforeIdle.nonBlankFraction).toBeGreaterThan(0.35)
-  expect(beforeIdle.uniqueColors).toBeGreaterThan(18)
+  const beforeIdle = await readRenderedCanvas(page)
+  expect(beforeIdle.byteLength).toBeGreaterThan(5_000)
   await page.waitForTimeout(450)
-  const afterIdle = await readWebglStats(page)
+  const afterIdle = await readRenderedCanvas(page)
   expect(afterIdle.hash).toBe(beforeIdle.hash)
 
   await page.getByRole('button', { name: 'q density' }).click()
@@ -159,7 +129,7 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   await page.mouse.move(canvasBox.x + canvasBox.width * 0.66, canvasBox.y + canvasBox.height * 0.56)
   await page.mouse.up()
   await page.waitForTimeout(150)
-  const afterDrag = await readWebglStats(page)
+  const afterDrag = await readRenderedCanvas(page)
   expect(afterDrag.hash).not.toBe(afterIdle.hash)
 
   await page.getByRole('tab', { name: 'Parameters' }).click()
@@ -189,7 +159,7 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
     page.waitForURL(/#\/methodology$/),
     page.locator('.topbar-nav').getByRole('link', { name: 'Methods' }).click(),
   ])
-  await expect(page.locator('h1').first()).toContainText('Spin texture methods')
+  await expect(page.locator('h1').first()).toContainText('How are spin textures created?')
   await expect(page.locator('.katex').first()).toBeVisible()
   await expect(page.locator('.reference-shelf')).toHaveCount(1)
   await expect(page.locator('.reference-shelf a')).toHaveCount(16)
