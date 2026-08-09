@@ -460,69 +460,14 @@
 }
 
 .compare-picker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
+  padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
   background: rgba(13, 16, 22, 0.82);
 }
 
-.compare-slots {
-  flex: 0 0 auto;
-  display: flex;
-  gap: 6px;
-}
-
-.compare-slots button {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: rgba(15, 23, 42, 0.58);
-  color: #cbd5e1;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.compare-slots button.active {
-  border-color: rgba(45, 212, 191, 0.54);
-  background: rgba(20, 184, 166, 0.13);
-}
-
-.compare-slots span {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: rgba(45, 212, 191, 0.14);
-  color: #99f6e4;
-  font-size: 10px;
-  font-weight: 800;
-}
-
-.compare-slots strong {
-  color: #f8fafc;
-  font-size: 12px;
-}
-
-.compare-slots small {
-  color: #67e8f9;
-  font-family: var(--mono);
-  font-size: 10px;
-}
-
 .compare-picker .object-filter {
-  flex: 1;
-  padding-left: 10px;
-  border-left: 1px solid rgba(148, 163, 184, 0.12);
+  gap: 7px;
 }
 
 .object-filter button {
@@ -530,6 +475,16 @@
   padding: 0 10px;
   border-radius: 6px;
   font-size: 11px;
+}
+
+.compare-picker .object-filter button {
+  min-height: 32px;
+  padding: 0 12px;
+}
+
+.compare-picker .object-filter button.active-slot {
+  border-color: rgba(125, 211, 252, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.18);
 }
 
 .charge-contrast {
@@ -614,7 +569,7 @@
   background: linear-gradient(90deg, #f472b6, #fb7185);
 }
 
-.bar-row strong {
+.bar-row > strong {
   color: #f8fafc;
   font-family: var(--mono);
   text-align: right;
@@ -626,10 +581,54 @@
   padding: 10px 12px;
 }
 
-.compact-bars .bar-row {
-  grid-template-columns: minmax(82px, auto) minmax(110px, 1fr) 58px;
-  gap: 9px;
+.charge-entry {
+  grid-template-columns: auto minmax(100px, auto) minmax(110px, 1fr) auto;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.44);
+}
+
+.charge-slot {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.14);
+  color: #99f6e4;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.charge-entry-label {
+  min-width: 0;
+}
+
+.charge-entry-label strong,
+.charge-entry-label small {
+  display: block;
+}
+
+.charge-entry-label strong {
+  overflow: hidden;
+  color: #f8fafc;
   font-size: 12px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charge-entry-label small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.charge-entry .charge-value {
+  min-width: 66px;
+  font-size: 11px;
 }
 
 .compact-bars .bar-track {
@@ -653,7 +652,17 @@
 
 .compare-panels {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+}
+
+.compare-grid .compare-panels .canvas-wrap {
+  height: clamp(280px, 23vw, 350px);
+}
+
+.compare-grid .compare-panels .density-wrap {
+  align-self: center;
+  height: auto;
+  aspect-ratio: 1;
 }
 
 .compare-metrics {
@@ -1012,7 +1021,7 @@
     gap: 6px;
   }
 
-  .bar-row strong {
+  .bar-row > strong {
     text-align: left;
   }
 
@@ -1020,36 +1029,24 @@
     white-space: normal;
   }
 
-  .compare-picker {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .compare-slots {
-    width: 100%;
-  }
-
-  .compare-slots button {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .compare-picker .object-filter {
-    padding: 9px 0 0;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
-    border-left: 0;
-  }
-
   .compact-bars {
     grid-template-columns: 1fr;
   }
 
-  .compact-bars .bar-row {
-    grid-template-columns: minmax(82px, auto) minmax(110px, 1fr) 58px;
-    gap: 9px;
+  .compact-bars .charge-entry {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 8px;
   }
 
-  .compact-bars .bar-row strong {
+  .compact-bars .charge-entry .bar-track {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .compact-bars .charge-value {
+    grid-column: 3;
+    grid-row: 1;
     text-align: right;
   }
 
@@ -1490,10 +1487,6 @@
 }
 
 @media (max-width: 640px) {
-  .compare-slots small {
-    display: none;
-  }
-
   .methods-heading h1 {
     font-size: 31px;
   }

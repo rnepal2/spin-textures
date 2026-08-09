@@ -153,7 +153,7 @@ test('live atlas renders and responds to parameter changes', async ({ page }) =>
   await expect(page.locator('.bar-row')).toHaveCount(2)
   await page.getByRole('button', { name: /Meron/ }).click()
   await expect(page.locator('.bar-row')).toHaveCount(2)
-  await expect(page.locator('.compare-slots')).toContainText('Meron')
+  await expect(page.locator('.charge-contrast')).toContainText('Meron')
 
   await Promise.all([
     page.waitForURL(/#\/methodology$/),

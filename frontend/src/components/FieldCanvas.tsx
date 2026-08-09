@@ -147,7 +147,7 @@ function buildArrows(state: ViewerState, grid: SpinGrid, compact: boolean, visib
   clearArrowGroup(state.arrowGroup)
   if (!visible) return
 
-  const targetAcross = compact ? 19 : 41
+  const targetAcross = compact ? 23 : 41
   const stride = Math.max(1, Math.round(grid.size / targetAcross))
   const samples: Array<{ i: number; j: number; spin: Spin }> = []
   for (let j = Math.floor(stride / 2); j < grid.size; j += stride) {

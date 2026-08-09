@@ -54,33 +54,21 @@ export function ComparePage() {
       </div>
 
       <section className="compare-picker" aria-label="Texture selection">
-        <div className="compare-slots">
-          {rows.map(({ meta, metrics }, index) => (
-            <button
-              className={activeSlot === index ? 'active' : ''}
-              key={meta.id}
-              type="button"
-              onClick={() => setActiveSlot(index as CompareSlot)}
-            >
-              <span>{index === 0 ? 'A' : 'B'}</span>
-              <strong>{meta.name}</strong>
-              <small>Q {metrics.solidAngleQ.toFixed(3)}</small>
-            </button>
-          ))}
-        </div>
-
         <div className="object-filter">
           {ATLAS.map((meta) => {
             const slot = selected.indexOf(meta.id)
             return (
               <button
-                className={slot >= 0 ? 'active' : ''}
+                className={[
+                  slot >= 0 ? 'active' : '',
+                  slot === activeSlot ? 'active-slot' : '',
+                ].join(' ')}
                 key={meta.id}
                 type="button"
                 onClick={() => choose(meta.id)}
               >
                 {slot >= 0 ? `${slot === 0 ? 'A' : 'B'} · ` : ''}
-                {meta.shortName}
+                {meta.name}
               </button>
             )
           })}
@@ -95,12 +83,16 @@ export function ComparePage() {
           </span>
         </header>
         <div className="bar-chart compact-bars" role="img" aria-label="Topological charge bar chart">
-          {rows.map(({ meta, metrics }) => {
+          {rows.map(({ meta, metrics }, index) => {
             const value = metrics.solidAngleQ
             const width = `${(Math.abs(value) / maxAbs) * 48}%`
             return (
-              <div className="bar-row" key={meta.id}>
-                <span>{meta.name}</span>
+              <div className="bar-row charge-entry" key={meta.id}>
+                <span className="charge-slot">{index === 0 ? 'A' : 'B'}</span>
+                <span className="charge-entry-label">
+                  <strong>{meta.name}</strong>
+                  <small>{meta.chargeClass}</small>
+                </span>
                 <div className="bar-track">
                   <div className="zero-line" />
                   <div
@@ -108,7 +100,7 @@ export function ComparePage() {
                     style={value >= 0 ? { left: '50%', width } : { right: '50%', width }}
                   />
                 </div>
-                <strong>{value.toFixed(3)}</strong>
+                <strong className="charge-value">Q {value.toFixed(3)}</strong>
               </div>
             )
           })}

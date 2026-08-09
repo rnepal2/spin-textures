@@ -35,7 +35,7 @@ The reported lattice charge uses oriented triangle solid angles for neighboring 
 $\mathbf a$, $\mathbf b$, and $\mathbf c$:
 
 $$
-\Omega_\triangle = 2\,\mathrm{atan2}\left(
+\Omega_\triangle = 2\ \mathrm{atan2}\left(
 \mathbf a\cdot(\mathbf b\times\mathbf c),
 1+\mathbf a\cdot\mathbf b+\mathbf b\cdot\mathbf c+\mathbf c\cdot\mathbf a
 \right),
