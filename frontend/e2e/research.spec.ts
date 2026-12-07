@@ -43,3 +43,16 @@ test('shows the atomistic bracket without calling it a pulse threshold', async (
   await expect(study.getByText(/not a measured switching field/)).toBeVisible()
   await expect(study.getByText(/erased winding between 1.6 and 1.8 ps/)).toBeVisible()
 })
+
+test('shows matched barrier routes without presenting the path as a clock', async ({ page }) => {
+  await page.goto('/#/research')
+  const study = page.getByRole('region', { name: 'Two ways to erase a skyrmion' })
+  await expect(study.getByText('Interior collapse', { exact: true })).toBeVisible()
+  await expect(study.getByText('Edge escape', { exact: true })).toBeVisible()
+  await expect(study.getByText('37.7 meV')).toBeVisible()
+  await expect(study.getByText('31.0 meV')).toBeVisible()
+  await expect(study.getByRole('img', { name: /not time/ })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+})

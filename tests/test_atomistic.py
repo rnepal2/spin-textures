@@ -19,7 +19,7 @@ class AtomisticTests(unittest.TestCase):
         spins = np.zeros((3, 4, 3))
         spins[..., 2] = 1
         material = Material()
-        for periodic, bonds in [(False, 23), (True, 36)]:
+        for periodic, bonds in [(False, 23), (True, 36), ((True, False), 28), ((False, True), 30)]:
             with self.subTest(periodic=periodic):
                 lattice = TriangularLattice(4, 3, periodic)
                 energy, gradient = lattice.energy_gradient(spins, material, 4)
@@ -28,11 +28,11 @@ class AtomisticTests(unittest.TestCase):
                 self.assertAlmostEqual(energy.anisotropy_mev, -12 * material.anisotropy_mev)
                 self.assertAlmostEqual(energy.zeeman_mev, -12 * 3 * MU_B_MEV_PER_T * 4)
                 torque = np.cross(spins, gradient)
-                if periodic:
+                if periodic is True:
                     np.testing.assert_allclose(torque, 0, atol=1e-12)
                 else:
                     np.testing.assert_allclose(torque[1:-1, 1:-1], 0, atol=1e-12)
-                    self.assertGreater(np.linalg.norm(torque[0]), 0)
+                    self.assertGreater(np.linalg.norm(torque), 0)
                 self.assertEqual(lattice.charge(spins), 0)
 
     def test_dmi_sign_on_horizontal_bond(self):
@@ -51,7 +51,7 @@ class AtomisticTests(unittest.TestCase):
         spins /= np.linalg.norm(spins, axis=-1, keepdims=True)
         delta = 1e-6
         material = Material()
-        for periodic in (False, True):
+        for periodic in (False, True, (True, False), (False, True)):
             lattice = TriangularLattice(5, 4, periodic)
             _, gradient = lattice.energy_gradient(spins, material, 3.4)
             for index in np.ndindex(spins.shape):
@@ -86,3 +86,18 @@ class AtomisticTests(unittest.TestCase):
         open_lattice = TriangularLattice(size, size, False)
         self.assertAlmostEqual(open_lattice.charge(spins), -1)
         self.assertGreater(open_lattice.charge(crossed_edge), -0.9)
+
+    def test_periodic_strip_seam_has_no_charge_loss(self):
+        n = 41
+        j, i = np.indices((n, n)) - n//2
+        theta = np.pi * np.maximum(0, 1 - np.hypot(i + j/2, j*np.sqrt(3)/2)/10)
+        phi = np.arctan2(j*np.sqrt(3)/2, i+j/2)
+        a = np.stack((np.sin(theta)*np.cos(phi), np.sin(theta)*np.sin(phi), np.cos(theta)), axis=-1)
+        L = TriangularLattice(n, n, (True, False))
+        self.assertEqual(len(L.triangles), 2*n*(n-1))
+        self.assertAlmostEqual(L.charge(a), -1)
+        self.assertAlmostEqual(L.charge(np.roll(a, 20, axis=1)), -1)
+        shifted = np.zeros_like(a)
+        shifted[..., 2] = 1
+        shifted[20:] = a[:-20]
+        self.assertGreater(L.charge(shifted), -.9)

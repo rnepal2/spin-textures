@@ -44,30 +44,30 @@ def _dot(a: NDArray, b: NDArray) -> NDArray:
 class TriangularLattice:
     nx: int
     ny: int
-    periodic: bool
+    periodic: bool | tuple[bool, bool]
     bonds: tuple[tuple[NDArray, NDArray, NDArray], ...] = field(
         init=False, repr=False, compare=False
     )
     triangles: NDArray = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
-        if min(self.nx, self.ny) < 2 or (self.periodic and min(self.nx, self.ny) < 3):
+        px, py = (self.periodic, self.periodic) if isinstance(self.periodic, bool) else self.periodic
+        if self.nx < (3 if px else 2) or self.ny < (3 if py else 2):
             raise ValueError("Each dimension needs at least two open or three periodic sites.")
 
         j, i = np.indices((self.ny, self.nx))
         bonds = []
         for di, dj, dmi_axis in FORWARD_BONDS:
             u, v = i + di, j + dj
-            valid = np.ones_like(i, dtype=bool) if self.periodic else (
-                (u >= 0) & (u < self.nx) & (v >= 0) & (v < self.ny)
-            )
+            valid = (px | ((u >= 0) & (u < self.nx))) & (py | ((v >= 0) & (v < self.ny)))
             start = (j * self.nx + i)[valid]
             end = ((v % self.ny) * self.nx + u % self.nx)[valid]
             bonds.append((start, end, np.array(dmi_axis)))
         object.__setattr__(self, "bonds", tuple(bonds))
 
-        if not self.periodic:
-            i, j = i[:-1, :-1], j[:-1, :-1]
+        cells = (slice(None) if py else slice(None, -1),
+                 slice(None) if px else slice(None, -1))
+        i, j = i[cells], j[cells]
         a = j * self.nx + i
         b = j * self.nx + (i + 1) % self.nx
         c = ((j + 1) % self.ny) * self.nx + i

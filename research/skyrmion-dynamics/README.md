@@ -33,4 +33,4 @@ Release gates are feature-branch commits. The production Pages workflow deploys 
 
 ## Latest field result
 
-See [the E2 field-stability report](FIELD_GATE.md) for the completed Spirit Hamiltonian comparison and the zero-temperature continuation bracket at three box sizes, plus converged field-pulse tests. Treat relaxation and finite-time pulses as separate protocols. The next scientific gate is E5: compare stationary saddle energies for bulk collapse and edge escape at matched Hamiltonian and field.
+See [the E2 field-stability report](FIELD_GATE.md) for the completed Spirit Hamiltonian comparison and the zero-temperature continuation bracket at three box sizes, plus converged field-pulse tests. Treat relaxation and finite-time pulses as separate protocols. The [E5 matched-barrier study](BARRIER_GATE.md) compares interior collapse and edge escape from the same relaxed state at 4 T. The next checks are dependence on field and temperature, and calibrated spin-torque simulations.

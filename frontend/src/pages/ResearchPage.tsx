@@ -4,6 +4,7 @@ import { ArrowUpRight, Move3D, Waves } from 'lucide-react'
 import { FieldCanvas, type FieldViewMode } from '../components/FieldCanvas'
 import { referencesFor } from '../data/references'
 import fieldGate from '../data/fieldGate.json'
+import barrierGate from '../data/barrierGate.json'
 import {
   deformation, protectionGrid, SAMPLE_COUNT, type GeometryExperiment,
 } from '../sim/protection'
@@ -18,7 +19,6 @@ const EXPERIMENTS = [
 const TOPICS = [
   ['Thermal stability', 'Measure survival over time across fields and temperatures.'],
   ['Current-driven dynamics', 'Compare motion, deformation and loss under spin torque.'],
-  ['Energy landscapes', 'Resolve competing pathways for collapse and escape.'],
   ['Confinement and defects', 'Measure how edges and local interactions change pinning and stability.'],
 ]
 
@@ -169,6 +169,49 @@ function FieldStability() {
   )
 }
 
+function BarrierStudy() {
+  const [collapse, escape] = barrierGate.routes
+  const x = (fraction: number) => 49 + 300 * fraction
+  const y = (energy: number) => 14 + (45 - energy) * 1.22
+  return (
+    <section className="research-field-gate" aria-labelledby="barrier-study-title">
+      <div className="field-gate-caption">Energy barriers · same relaxed starting state</div>
+      <h2 id="barrier-study-title">Two ways to erase a skyrmion</h2>
+      <p>
+        At {barrierGate.B_T} T in a {barrierGate.nx} × {barrierGate.ny} triangular strip,
+        winding can leave through an open edge or disappear at a single triangle in the
+        interior. The two routes start from the same relaxed skyrmion, but they cost different
+        amounts of energy.
+      </p>
+      <dl className="field-gate-bounds">
+        <div><dt>Interior collapse</dt><dd>{collapse.barrier_meV.toFixed(1)} meV</dd></div>
+        <div><dt>Edge escape</dt><dd>{escape.barrier_meV.toFixed(1)} meV</dd></div>
+      </dl>
+      <svg className="barrier-profile" viewBox="0 0 365 175" role="img"
+        aria-label="Energy profiles: the escape path peaks lower than interior collapse. The horizontal axis is distance along the path, not time.">
+        {[40, 20, 0, -20, -40].map((e) => (
+          <g key={e}>
+            <line x1={x(0)} x2={x(1)} y1={y(e)} y2={y(e)} className="trace-grid" />
+            <text x="41" y={y(e) + 4} textAnchor="end">{e}</text>
+          </g>
+        ))}
+        <text x="17" y="12">meV</text>
+        {[collapse, escape].map((route, i) => (
+          <polyline key={route.route} className={i === 0 ? 'barrier-collapse' : 'barrier-escape'}
+            points={route.images.map(([fraction, energy]) => `${x(fraction)},${y(energy)}`).join(' ')} />
+        ))}
+        <text x="199" y="162" textAnchor="middle">Normalized path distance, not time</text>
+      </svg>
+      <p className="protection-note">
+        The curves connect calculated configurations. These are two validated barriers in
+        one model, not lifetimes or a proof that either route always wins.
+        <a href="https://github.com/rnepal2/spin-textures/blob/feature/skyrmion-research/research/skyrmion-dynamics/BARRIER_GATE.md"
+          target="_blank" rel="noreferrer"> Methods and convergence <ArrowUpRight size={13} /></a>
+      </p>
+    </section>
+  )
+}
+
 export function ResearchPage() {
   return (
     <div className="research-page">
@@ -183,6 +226,7 @@ export function ResearchPage() {
         <div><h3>Dynamical stability</h3><p>Survival under a given perturbation over a specified time.</p></div>
       </section>
       <FieldStability />
+      <BarrierStudy />
       <section className="research-lower" aria-labelledby="research-program-title">
         <div>
           <h2 id="research-program-title">Planned experiments</h2>

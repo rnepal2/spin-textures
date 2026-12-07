@@ -1,0 +1,47 @@
+[
+  {
+    "periodic": [
+      true,
+      false
+    ],
+    "interaction": "exchange",
+    "energy_error_mev_per_spin": 2.0010097282844677e-09,
+    "max_directional_derivative_error_mev": 4.661559933349935e-05
+  },
+  {
+    "periodic": [
+      true,
+      false
+    ],
+    "interaction": "dmi",
+    "energy_error_mev_per_spin": -6.183700817710736e-10,
+    "max_directional_derivative_error_mev": 1.9630227285460933e-05
+  },
+  {
+    "periodic": [
+      true,
+      false
+    ],
+    "interaction": "anisotropy",
+    "energy_error_mev_per_spin": -3.622712570844785e-10,
+    "max_directional_derivative_error_mev": 6.291207054198722e-05
+  },
+  {
+    "periodic": [
+      true,
+      false
+    ],
+    "interaction": "zeeman",
+    "energy_error_mev_per_spin": 1.6562505864147256e-08,
+    "max_directional_derivative_error_mev": 4.0327681035540186e-05
+  },
+  {
+    "periodic": [
+      true,
+      false
+    ],
+    "interaction": "all",
+    "energy_error_mev_per_spin": 6.229608546828021e-09,
+    "max_directional_derivative_error_mev": 0.0001523582837492654
+  }
+]

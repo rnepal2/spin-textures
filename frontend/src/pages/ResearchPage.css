@@ -311,3 +311,23 @@
   font-size: 13px;
   color: #c5d1e6;
 }
+
+.barrier-profile {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin: 0.75rem auto;
+  overflow: visible;
+}
+.barrier-profile text {
+  fill: currentColor;
+  font-size: 10px;
+}
+.barrier-profile polyline {
+  fill: none;
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.barrier-collapse { stroke: #e6a368; }
+.barrier-escape { stroke: #62cdb8; }

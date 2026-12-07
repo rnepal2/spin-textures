@@ -43,9 +43,10 @@ def tangent(spins, g):
     return g - np.sum(spins * g, axis=-1, keepdims=True) * spins
 
 
-def compare():
+def compare(lattice_cases=None):
     rng = np.random.default_rng(91159)
-    lattice_cases = [(9, 7, False), (9, 7, True)]
+    if lattice_cases is None:
+        lattice_cases = [(9, 7, False), (9, 7, True)]
     results = []
     for nx, ny, periodic in lattice_cases:
         L = TriangularLattice(nx, ny, periodic)
@@ -59,7 +60,11 @@ def compare():
             ("all", MAT, 4),
         ]:
             with state.State(quiet=True) as p:
-                configure(p, nx, ny, periodic, mat, B)
+                if isinstance(periodic, tuple):
+                    configure(p, nx, ny, False, mat, B)
+                    hamiltonian.set_boundary_conditions(p, [*periodic, False])
+                else:
+                    configure(p, nx, ny, periodic, mat, B)
                 system.get_spin_directions(p)[:] = a.reshape(-1, 3) @ ROT.T
                 system.update_data(p)
                 e, g = L.energy_gradient(a, mat, B)
@@ -96,7 +101,7 @@ def seed(n, offset):
                      -np.sin(th)*y/np.maximum(r, 1e-12), np.cos(th)), axis=-1)
 
 
-def lowest_mode(L, a, B):
+def tangent_modes(L, a, B, k=1):
     """Constrained Hessian in two orthonormal tangent axes at each site."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.linalg import eigsh
@@ -124,8 +129,14 @@ def lowest_mode(L, a, B):
         add(r, l, v.transpose(0, 2, 1))
     M = coo_matrix((np.concatenate(val), (np.concatenate(row), np.concatenate(col))),
                    shape=(2*len(m),)*2).tocsr()
-    w, v = eigsh(M, k=1, which="SA", tol=1e-9, v0=np.random.default_rng(818).normal(size=M.shape[0]))
-    dv = np.einsum("nia,na->ni", u, v[:, 0].reshape(-1, 2)).reshape(a.shape)
+    w, v = eigsh(M, k=k, which="SA", tol=1e-9, v0=np.random.default_rng(818).normal(size=M.shape[0]))
+    modes = np.einsum("nia,nak->nik", u, v.reshape(-1, 2, k)).reshape(*a.shape, k)
+    return w, modes
+
+
+def lowest_mode(L, a, B):
+    w, modes = tangent_modes(L, a, B)
+    dv = modes[..., 0]
     def displacement(eps):
         b = a+eps*dv
         return b/np.linalg.norm(b, axis=-1, keepdims=True)

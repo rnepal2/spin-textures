@@ -1,0 +1,238 @@
+{
+  "route": "edge",
+  "nx": 48,
+  "ny": 72,
+  "B_T": 4.0,
+  "images": 33,
+  "image_climbing": 25,
+  "iterations_final": 432,
+  "band_force_reported_meV": 2.2488891318062088e-06,
+  "engine_revision": "e82250d3b1441",
+  "rows": [
+    {
+      "E_minus_metastable_meV": 0.0,
+      "Q": -1.0000000000081417,
+      "max_tangent_meV": 2.0147856919047974e-07,
+      "path_fraction": 0.0
+    },
+    {
+      "E_minus_metastable_meV": 0.0004848133394261822,
+      "Q": -1.0000000000113491,
+      "max_tangent_meV": 2.4861780395320317e-05,
+      "path_fraction": 0.0316498957564386
+    },
+    {
+      "E_minus_metastable_meV": 0.002021833963226527,
+      "Q": -1.0000000000238276,
+      "max_tangent_meV": 5.3467072289553136e-05,
+      "path_fraction": 0.06329979050597487
+    },
+    {
+      "E_minus_metastable_meV": 0.004875867583905347,
+      "Q": -1.0000000000556144,
+      "max_tangent_meV": 9.18935264009908e-05,
+      "path_fraction": 0.09494968243348947
+    },
+    {
+      "E_minus_metastable_meV": 0.00953807818586938,
+      "Q": -1.0000000001324145,
+      "max_tangent_meV": 0.0001470066920617256,
+      "path_fraction": 0.1265995691521776
+    },
+    {
+      "E_minus_metastable_meV": 0.016810347166028805,
+      "Q": -1.0000000003161407,
+      "max_tangent_meV": 0.00022560605624030654,
+      "path_fraction": 0.15824944877351016
+    },
+    {
+      "E_minus_metastable_meV": 0.027941385662415996,
+      "Q": -1.0000000007540975,
+      "max_tangent_meV": 0.0003434032883077529,
+      "path_fraction": 0.18989932089906045
+    },
+    {
+      "E_minus_metastable_meV": 0.04483813190017827,
+      "Q": -1.000000001794292,
+      "max_tangent_meV": 0.0005172825077857435,
+      "path_fraction": 0.22154918710542873
+    },
+    {
+      "E_minus_metastable_meV": 0.07038573324098252,
+      "Q": -1.0000000042513417,
+      "max_tangent_meV": 0.0007850380239238928,
+      "path_fraction": 0.2531990507330882
+    },
+    {
+      "E_minus_metastable_meV": 0.10892456401779782,
+      "Q": -1.0000000100051363,
+      "max_tangent_meV": 0.001193224343249618,
+      "path_fraction": 0.2848489156776761
+    },
+    {
+      "E_minus_metastable_meV": 0.16695473408617545,
+      "Q": -1.0000000232956283,
+      "max_tangent_meV": 0.0017885278269985537,
+      "path_fraction": 0.31649878459096586
+    },
+    {
+      "E_minus_metastable_meV": 0.2541597882664064,
+      "Q": -1.0000000533292452,
+      "max_tangent_meV": 0.002687524320136373,
+      "path_fraction": 0.3481486571536064
+    },
+    {
+      "E_minus_metastable_meV": 0.38486802349507343,
+      "Q": -1.0000001188050842,
+      "max_tangent_meV": 0.004024474424165521,
+      "path_fraction": 0.37979853016532417
+    },
+    {
+      "E_minus_metastable_meV": 0.5800816971604945,
+      "Q": -1.000000252987804,
+      "max_tangent_meV": 0.006053138966557838,
+      "path_fraction": 0.41144839943922645
+    },
+    {
+      "E_minus_metastable_meV": 0.8701827880286146,
+      "Q": -1.0000004973146805,
+      "max_tangent_meV": 0.009097024954314064,
+      "path_fraction": 0.4430982619845335
+    },
+    {
+      "E_minus_metastable_meV": 1.2983322702930309,
+      "Q": -1.0000008301613807,
+      "max_tangent_meV": 0.013414228067991802,
+      "path_fraction": 0.47474811768394637
+    },
+    {
+      "E_minus_metastable_meV": 1.9243537184083834,
+      "Q": -1.0000008428850133,
+      "max_tangent_meV": 0.019689772819308123,
+      "path_fraction": 0.506397970129852
+    },
+    {
+      "E_minus_metastable_meV": 2.8285052402934525,
+      "Q": -0.9999986002529558,
+      "max_tangent_meV": 0.029045770334187083,
+      "path_fraction": 0.5380478262556505
+    },
+    {
+      "E_minus_metastable_meV": 4.113989294826752,
+      "Q": -0.9999872211959379,
+      "max_tangent_meV": 0.04188156697533324,
+      "path_fraction": 0.5696976944699026
+    },
+    {
+      "E_minus_metastable_meV": 5.906383195280796,
+      "Q": -0.9999457181753104,
+      "max_tangent_meV": 0.05918527092331577,
+      "path_fraction": 0.6013475859294762
+    },
+    {
+      "E_minus_metastable_meV": 8.347434981624247,
+      "Q": -0.999815277258132,
+      "max_tangent_meV": 0.08141462009849845,
+      "path_fraction": 0.6329975003037048
+    },
+    {
+      "E_minus_metastable_meV": 11.580565223222948,
+      "Q": -0.9994306463632672,
+      "max_tangent_meV": 0.10756492049534018,
+      "path_fraction": 0.664647442533746
+    },
+    {
+      "E_minus_metastable_meV": 15.730249023094075,
+      "Q": -0.9982698418184857,
+      "max_tangent_meV": 0.13226689517459236,
+      "path_fraction": 0.6962974129355175
+    },
+    {
+      "E_minus_metastable_meV": 20.886058676653192,
+      "Q": -0.9943291699264242,
+      "max_tangent_meV": 0.1838842644265523,
+      "path_fraction": 0.7279474089903896
+    },
+    {
+      "E_minus_metastable_meV": 26.9043382795644,
+      "Q": -0.9785525877484891,
+      "max_tangent_meV": 0.23464345188423327,
+      "path_fraction": 0.7595974233890349
+    },
+    {
+      "E_minus_metastable_meV": 30.991339606742258,
+      "Q": -0.9116518066328504,
+      "max_tangent_meV": 5.88314006696469e-07,
+      "path_fraction": 0.7912474471449271
+    },
+    {
+      "E_minus_metastable_meV": 24.14120104383619,
+      "Q": -0.7132666233534284,
+      "max_tangent_meV": 0.6974217846984223,
+      "path_fraction": 0.8210691802072572
+    },
+    {
+      "E_minus_metastable_meV": 11.30399811801908,
+      "Q": -0.5089782604457596,
+      "max_tangent_meV": 0.43231208179886443,
+      "path_fraction": 0.8508909238288741
+    },
+    {
+      "E_minus_metastable_meV": 0.2872005585813895,
+      "Q": -0.38297441412139627,
+      "max_tangent_meV": 0.3762121761348971,
+      "path_fraction": 0.8807126646460012
+    },
+    {
+      "E_minus_metastable_meV": -10.838799367353204,
+      "Q": -0.26967166009570415,
+      "max_tangent_meV": 0.4253783545894056,
+      "path_fraction": 0.9105344660330574
+    },
+    {
+      "E_minus_metastable_meV": -23.152888721582713,
+      "Q": -0.1448142259311927,
+      "max_tangent_meV": 0.516401827410799,
+      "path_fraction": 0.9403562975457921
+    },
+    {
+      "E_minus_metastable_meV": -38.5294720542297,
+      "Q": -0.03590519637321746,
+      "max_tangent_meV": 0.7401847114078938,
+      "path_fraction": 0.9701781514610428
+    },
+    {
+      "E_minus_metastable_meV": -49.152366893948056,
+      "Q": -2.3159861827245005e-27,
+      "max_tangent_meV": 1.2257983616376966e-07,
+      "path_fraction": 1.0
+    }
+  ],
+  "saddle_lowest_eigenvalues_meV": [
+    -0.6725830545820407,
+    2.4946281744376894e-07,
+    0.2383405340911655
+  ],
+  "saddle_numerical_unstable_curvature_meV": -0.6725857383571565,
+  "saddle_max_residual_meV": 5.88314006696469e-07,
+  "metastable_lowest_eigenvalues_meV": [
+    -6.78139415990578e-10,
+    4.855721791964605e-05
+  ],
+  "background_lowest_eigenvalue_meV": 1.4537686400457197,
+  "downhill": [
+    {
+      "E_minus_metastable_meV": -49.152366893933504,
+      "Q": -1.3507621484504065e-17,
+      "min_mz": 0.7386545299091176,
+      "max_tangent_meV": 2.824336999481027e-07
+    },
+    {
+      "E_minus_metastable_meV": 4.3655745685100555e-10,
+      "Q": -1.0000000000081033,
+      "min_mz": -0.9882056876117675,
+      "max_tangent_meV": 1.961058649312974e-07
+    }
+  ],
+  "sampled_geodesic_charge_branch_crossings": []
+}
