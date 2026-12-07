@@ -1,0 +1,63 @@
+{
+  "heat": {
+    "cohorts": [
+      {
+        "field_T": 4.0,
+        "temperature_K": 20.0,
+        "window_ps": 18,
+        "n": 8,
+        "events": 0,
+        "ci95": [
+          0.0,
+          0.3694
+        ]
+      },
+      {
+        "field_T": 7.0,
+        "temperature_K": 20.0,
+        "window_ps": 18,
+        "n": 8,
+        "events": 4,
+        "ci95": [
+          0.157,
+          0.843
+        ]
+      }
+    ],
+    "shape": [
+      48,
+      48
+    ],
+    "dt_fs": 1,
+    "event_definition": "first sampled |Q| below 0.5 sustained for at least 2 ps"
+  },
+  "torque": {
+    "pulse_ps": 60.0,
+    "recovery_ps": 20.0,
+    "open_Q": -0.0,
+    "periodic_Q": -1.0,
+    "periodic_transverse_nm": 8.66,
+    "open_outward_Q": -1.0
+  },
+  "defect": {
+    "sigma_nm": 0.85,
+    "peak_meV": -0.25,
+    "energy_shift_meV": -10.542,
+    "clean_bracket_T": [
+      8.40625,
+      8.4375
+    ],
+    "soft_bracket_T": [
+      9.15625,
+      9.1875
+    ]
+  },
+  "phase": {
+    "rashba_pitch": 6.2832,
+    "mixed_pitch": 5.3397,
+    "sample_a": 0.0,
+    "sample_h": 0.7,
+    "sample_skx": -0.728151,
+    "sample_square": -0.7267
+  }
+}

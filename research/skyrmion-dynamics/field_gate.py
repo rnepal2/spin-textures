@@ -101,10 +101,9 @@ def seed(n, offset):
                      -np.sin(th)*y/np.maximum(r, 1e-12), np.cos(th)), axis=-1)
 
 
-def tangent_modes(L, a, B, k=1):
+def tangent_hessian(L, a, B):
     """Constrained Hessian in two orthonormal tangent axes at each site."""
     from scipy.sparse import coo_matrix
-    from scipy.sparse.linalg import eigsh
 
     m = a.reshape(-1, 3)
     _, g = L.energy_gradient(a, MAT, B)
@@ -129,6 +128,12 @@ def tangent_modes(L, a, B, k=1):
         add(r, l, v.transpose(0, 2, 1))
     M = coo_matrix((np.concatenate(val), (np.concatenate(row), np.concatenate(col))),
                    shape=(2*len(m),)*2).tocsr()
+    return M, u, np.einsum("nia,ni->na", u, g).ravel()
+
+
+def tangent_modes(L, a, B, k=1):
+    from scipy.sparse.linalg import eigsh
+    M, u, _ = tangent_hessian(L, a, B)
     w, v = eigsh(M, k=k, which="SA", tol=1e-9, v0=np.random.default_rng(818).normal(size=M.shape[0]))
     modes = np.einsum("nia,nak->nik", u, v.reshape(-1, 2, k)).reshape(*a.shape, k)
     return w, modes

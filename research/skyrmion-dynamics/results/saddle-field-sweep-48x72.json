@@ -1,0 +1,499 @@
+{
+  "engine_revision": "e82250d3b1441",
+  "nx": 48,
+  "ny": 72,
+  "field_T_requested": [
+    4,
+    4.5,
+    5,
+    5.25,
+    5.5,
+    5.75,
+    6,
+    6.25,
+    6.5,
+    6.75,
+    7
+  ],
+  "status": "truncated_at_unresolved_field",
+  "cases": [
+    {
+      "B_T": 4,
+      "bulk": {
+        "barrier_meV": 37.68157474033069,
+        "saddle_Q": -1.0000000000001337,
+        "saddle_lowest_eigenvalues_meV": [
+          -7.384218562003662,
+          0.3156266437278168,
+          0.3156367020552287
+        ],
+        "residual_meV": 2.470979698059646e-07,
+        "downhill": [
+          {
+            "Q": -1.000000000008053,
+            "energy_above_start_meV": 2.9103830456733704e-11,
+            "residual_meV": 1.6105656246993243e-07
+          },
+          {
+            "Q": -1.2554773438557711e-19,
+            "energy_above_start_meV": -49.15236689396261,
+            "residual_meV": 1.317875795728449e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 30.991339606742258,
+        "saddle_Q": -0.9116518066328504,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6725830545820407,
+          2.4946281744376894e-07,
+          0.2383405340911655
+        ],
+        "residual_meV": 5.88314006696469e-07,
+        "downhill": [
+          {
+            "Q": -1.0000000000081033,
+            "energy_above_start_meV": 4.3655745685100555e-10,
+            "residual_meV": 1.961058649312974e-07
+          },
+          {
+            "Q": -1.3507621484504065e-17,
+            "energy_above_start_meV": -49.152366893933504,
+            "residual_meV": 2.824336999481027e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        -6.781609516633377e-10,
+        4.855721791363898e-05
+      ]
+    },
+    {
+      "B_T": 4.5,
+      "bulk": {
+        "barrier_meV": 28.72557143792801,
+        "saddle_Q": -1.0000000000000389,
+        "saddle_lowest_eigenvalues_meV": [
+          -6.652510445247233,
+          0.2697737000586758,
+          0.269781958166567
+        ],
+        "residual_meV": 5.4189126570294764e-11,
+        "downhill": [
+          {
+            "Q": -1.0000000000015157,
+            "energy_above_start_meV": -2.6193447411060333e-10,
+            "residual_meV": 4.6108581921292495e-07
+          },
+          {
+            "Q": -3.867148113992203e-18,
+            "energy_above_start_meV": -59.5203425931104,
+            "residual_meV": 1.6456950969687186e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 28.112748203260708,
+        "saddle_Q": -0.9203013735176901,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6639380702697117,
+          1.7505476104409494e-06,
+          0.27840659592500966
+        ],
+        "residual_meV": 6.943902473754568e-07,
+        "downhill": [
+          {
+            "Q": -1.0000000000015068,
+            "energy_above_start_meV": 2.473825588822365e-10,
+            "residual_meV": 2.480989943051475e-07
+          },
+          {
+            "Q": -1.6691286724428738e-17,
+            "energy_above_start_meV": -59.5203425931104,
+            "residual_meV": 1.5336496623566493e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        -3.176784420607656e-09,
+        3.042537674738864e-05
+      ]
+    },
+    {
+      "B_T": 5,
+      "bulk": {
+        "barrier_meV": 21.563475514223683,
+        "saddle_Q": -1.0000000000000062,
+        "saddle_lowest_eigenvalues_meV": [
+          -5.9008013062287725,
+          0.2223938493153915,
+          0.22240079862194911
+        ],
+        "residual_meV": 8.491582702370267e-11,
+        "downhill": [
+          {
+            "Q": -1.000000000000167,
+            "energy_above_start_meV": -2.473825588822365e-10,
+            "residual_meV": 2.58473968334621e-07
+          },
+          {
+            "Q": -1.9902819282518828e-18,
+            "energy_above_start_meV": -68.09972856471722,
+            "residual_meV": 1.525572112914575e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 25.64698862162186,
+        "saddle_Q": -0.9275403552404715,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6603528891605976,
+          -4.4971591006266606e-07,
+          0.30954020711183305
+        ],
+        "residual_meV": 1.774072924493824e-07,
+        "downhill": [
+          {
+            "Q": -1.00000000000015,
+            "energy_above_start_meV": 2.1827872842550278e-10,
+            "residual_meV": 2.4666632753250504e-07
+          },
+          {
+            "Q": -3.863659038650372e-18,
+            "energy_above_start_meV": -68.09972856468812,
+            "residual_meV": 1.845216010913942e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        9.604165290343717e-11,
+        2.005229793411368e-05
+      ]
+    },
+    {
+      "B_T": 5.25,
+      "bulk": {
+        "barrier_meV": 18.524404783995124,
+        "saddle_Q": -0.9999999999999994,
+        "saddle_lowest_eigenvalues_meV": [
+          -5.517750134527087,
+          0.19863166053569628,
+          0.19863808169113242
+        ],
+        "residual_meV": 7.342269307474188e-12,
+        "downhill": [
+          {
+            "Q": -0.9999999999999802,
+            "energy_above_start_meV": -5.0640664994716644e-09,
+            "residual_meV": 1.9191745039585034e-07
+          },
+          {
+            "Q": -6.038319648675802e-19,
+            "energy_above_start_meV": -71.85112715343712,
+            "residual_meV": 1.5754364782343529e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 24.53938198767719,
+        "saddle_Q": -0.9307699937546514,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6600993751010735,
+          -6.766823136923356e-06,
+          0.3211724802900675
+        ],
+        "residual_meV": 8.526420778182975e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999949,
+            "energy_above_start_meV": -4.2637111619114876e-09,
+            "residual_meV": 2.574863929825922e-07
+          },
+          {
+            "Q": -7.807831240645008e-18,
+            "energy_above_start_meV": -71.85112715343712,
+            "residual_meV": 1.5827576995232763e-07
+          }
+        ],
+        "mirror_seed_fallback": true
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        4.6060181386639404e-08,
+        1.759712060210417e-05
+      ]
+    },
+    {
+      "B_T": 5.5,
+      "bulk": {
+        "barrier_meV": 15.794429227913497,
+        "saddle_Q": -0.999999999999996,
+        "saddle_lowest_eigenvalues_meV": [
+          -5.130176552765401,
+          0.17507693703950514,
+          0.1750828934128536
+        ],
+        "residual_meV": 9.596158492925459e-12,
+        "downhill": [
+          {
+            "Q": -0.9999999999999177,
+            "energy_above_start_meV": -2.9976945370435715e-09,
+            "residual_meV": 2.9579620025255835e-07
+          },
+          {
+            "Q": 1.3121473724762858e-18,
+            "energy_above_start_meV": -75.29688541722135,
+            "residual_meV": 1.6341020223467148e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 23.501830945824622,
+        "saddle_Q": -0.9337970009516741,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6608086540643239,
+          -9.915224915169648e-06,
+          0.32956693662209907
+        ],
+        "residual_meV": 3.981225894514216e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999255,
+            "energy_above_start_meV": -2.4156179279088974e-09,
+            "residual_meV": 3.1070072458767763e-07
+          },
+          {
+            "Q": -2.0887090017112793e-17,
+            "energy_above_start_meV": -75.2968854172359,
+            "residual_meV": 1.7449929673367238e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        2.8055448831206917e-08,
+        1.401163200050183e-05
+      ]
+    },
+    {
+      "B_T": 5.75,
+      "bulk": {
+        "barrier_meV": 13.342390347854234,
+        "saddle_Q": -0.9999999999999944,
+        "saddle_lowest_eigenvalues_meV": [
+          -4.7383738798876625,
+          0.15192159897289223,
+          0.15192714273037697
+        ],
+        "residual_meV": 1.2868206037605023e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999166,
+            "energy_above_start_meV": -3.557943273335695e-08,
+            "residual_meV": 1.9188306077481995e-07
+          },
+          {
+            "Q": -8.393037130065938e-20,
+            "energy_above_start_meV": -78.46900358794664,
+            "residual_meV": 5.947011349432812e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 22.525308405631222,
+        "saddle_Q": -0.9366592675937409,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6624902053578229,
+          1.679288101360677e-05,
+          0.3339843296219686
+        ],
+        "residual_meV": 1.2887885855367218e-07,
+        "downhill": [
+          {
+            "Q": -0.9999999999999136,
+            "energy_above_start_meV": -3.502645995467901e-08,
+            "residual_meV": 2.0258774667417776e-07
+          },
+          {
+            "Q": -4.2752053732595915e-18,
+            "energy_above_start_meV": -78.4690035879321,
+            "residual_meV": 1.653193830636124e-07
+          }
+        ],
+        "mirror_seed_fallback": true
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        3.0990862260810087e-07,
+        8.502183021658837e-06
+      ]
+    },
+    {
+      "B_T": 6,
+      "bulk": {
+        "barrier_meV": 11.14218009650358,
+        "saddle_Q": -0.9999999999999941,
+        "saddle_lowest_eigenvalues_meV": [
+          -4.342713383573899,
+          0.12936300715723065,
+          0.12936818181776497
+        ],
+        "residual_meV": 1.7800114956687512e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999261,
+            "energy_above_start_meV": -2.270098775625229e-09,
+            "residual_meV": 2.1067715743059567e-07
+          },
+          {
+            "Q": 8.523886839964905e-19,
+            "energy_above_start_meV": -81.39453396083263,
+            "residual_meV": 1.6619522764136582e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 21.601349358199514,
+        "saddle_Q": -0.9393931811530308,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6653613447440716,
+          3.080252051290438e-05,
+          0.33333208272722276
+        ],
+        "residual_meV": 3.908483444479858e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999241,
+            "energy_above_start_meV": -1.760781742632389e-09,
+            "residual_meV": 3.046729418718185e-07
+          },
+          {
+            "Q": -4.540913555016463e-18,
+            "energy_above_start_meV": -81.39453396084718,
+            "residual_meV": 1.746619210181895e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        4.8990410196740365e-06,
+        8.110794213829404e-06
+      ]
+    },
+    {
+      "B_T": 6.25,
+      "bulk": {
+        "barrier_meV": 9.171928861687775,
+        "saddle_Q": -0.9999999999999943,
+        "saddle_lowest_eigenvalues_meV": [
+          -3.9436454679875794,
+          0.10760887992680496,
+          0.10761372232835958
+        ],
+        "residual_meV": 2.5744064751937915e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999377,
+            "energy_above_start_meV": -2.9103830456733704e-10,
+            "residual_meV": 2.42881797206265e-07
+          },
+          {
+            "Q": 9.973868524909674e-18,
+            "energy_above_start_meV": -84.09642679854005,
+            "residual_meV": 2.0665465274614942e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 20.72157990913547,
+        "saddle_Q": -0.9420392444504638,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6697704324567376,
+          1.4465641280037063e-05,
+          0.32577235932947085
+        ],
+        "residual_meV": 4.478703695778552e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999368,
+            "energy_above_start_meV": 7.566995918750763e-10,
+            "residual_meV": 2.9881026947028125e-07
+          },
+          {
+            "Q": -4.6667169733344146e-17,
+            "energy_above_start_meV": -84.0964267985255,
+            "residual_meV": 2.0661587217890428e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        1.1685786090190563e-06,
+        5.349064777731047e-06
+      ]
+    },
+    {
+      "B_T": 6.5,
+      "bulk": {
+        "barrier_meV": 7.413423035526648,
+        "saddle_Q": -0.9999999999999947,
+        "saddle_lowest_eigenvalues_meV": [
+          -3.5416891069322456,
+          0.08688294097437674,
+          0.08688748279206562
+        ],
+        "residual_meV": 3.877630360023461e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999494,
+            "energy_above_start_meV": 4.94765117764473e-10,
+            "residual_meV": 2.4073614942346875e-07
+          },
+          {
+            "Q": 4.4313757978864076e-20,
+            "energy_above_start_meV": -86.59416020997742,
+            "residual_meV": 1.7118979619785696e-07
+          }
+        ],
+        "mirror_seed_fallback": false
+      },
+      "edge": {
+        "barrier_meV": 19.876988513875403,
+        "saddle_Q": -0.9446499246516538,
+        "saddle_lowest_eigenvalues_meV": [
+          -0.6765053536285383,
+          8.393900288159531e-05,
+          0.30807876541793616
+        ],
+        "residual_meV": 2.669637518336142e-11,
+        "downhill": [
+          {
+            "Q": -0.9999999999999487,
+            "energy_above_start_meV": -2.9103830456733704e-10,
+            "residual_meV": 2.825121338412253e-07
+          },
+          {
+            "Q": -3.456672316012436e-17,
+            "energy_above_start_meV": -86.59416020999197,
+            "residual_meV": 2.0861348443488987e-07
+          }
+        ],
+        "mirror_seed_fallback": true
+      },
+      "minimum_lowest_eigenvalues_meV": [
+        4.500592548494064e-06,
+        1.56398169796513e-05
+      ]
+    }
+  ],
+  "source_band_images": 33
+}

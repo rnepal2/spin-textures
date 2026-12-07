@@ -56,3 +56,26 @@ test('shows matched barrier routes without presenting the path as a clock', asyn
     await page.evaluate(() => document.documentElement.clientWidth),
   )
 })
+
+test('reports the crossover as a barrier ordering rather than a rate', async ({ page }) => {
+  await page.goto('/#/research')
+  const crossover = page.getByRole('region', { name: 'The cheaper route can flip' })
+  await expect(crossover.getByText(/4\.55 T.*4\.575 T/)).toBeVisible()
+  await expect(crossover.getByRole('img', { name: /not a crossover in rates/ })).toBeVisible()
+})
+
+test('switches between bounded heat, torque, defect, and equilibrium results', async ({ page }) => {
+  await page.goto('/#/research')
+  const results = page.getByRole('region', { name: 'What makes a skyrmion survive?' })
+  await expect(results.getByText(/censored/)).toBeVisible()
+  await results.getByRole('button', { name: 'Spin torque' }).click()
+  await expect(results.getByRole('button', { name: 'Spin torque' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(results.getByText(/not a calibrated current density|nor a calibrated current density/)).toBeVisible()
+  await results.getByRole('button', { name: 'Defects' }).click()
+  await expect(results.getByText(/not a depinning barrier/)).toBeVisible()
+  await results.getByRole('button', { name: 'Equilibrium' }).click()
+  await expect(results.getByText(/not full reproduced phase maps/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+})

@@ -331,3 +331,40 @@
 }
 .barrier-collapse { stroke: #e6a368; }
 .barrier-escape { stroke: #62cdb8; }
+.barrier-crossover-band { fill: #9fb8ee2b; }
+.barrier-collapse circle { fill: #e6a368; }
+.barrier-escape circle { fill: #62cdb8; }
+.barrier-profile line.barrier-collapse,
+.barrier-profile line.barrier-escape { stroke-width: 2.4px; }
+
+.research-pilot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+.research-pilot-controls button {
+  color: #cbd6e9;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: transparent;
+  font: inherit;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.research-pilot-controls button[aria-pressed="true"] {
+  border-color: #9ab8e8;
+  background: #8cb3ef22;
+  color: #f4f7ff;
+}
+.research-pilot-controls button:focus-visible {
+  outline: 2px solid #b7d6ff;
+  outline-offset: 3px;
+}
+.research-pilot-readout h3 { margin: 0; }
+.research-pilot-methods {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}

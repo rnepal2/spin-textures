@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { ArrowUpRight, Move3D, Waves } from 'lucide-react'
 
 import { FieldCanvas, type FieldViewMode } from '../components/FieldCanvas'
+import { ResearchInterventions } from '../components/ResearchInterventions'
 import { referencesFor } from '../data/references'
 import fieldGate from '../data/fieldGate.json'
 import barrierGate from '../data/barrierGate.json'
+import saddleSweep from '../data/saddleSweep.json'
 import {
   deformation, protectionGrid, SAMPLE_COUNT, type GeometryExperiment,
 } from '../sim/protection'
@@ -17,9 +19,9 @@ const EXPERIMENTS = [
 ] as const
 
 const TOPICS = [
-  ['Thermal stability', 'Measure survival over time across fields and temperatures.'],
-  ['Current-driven dynamics', 'Compare motion, deformation and loss under spin torque.'],
-  ['Confinement and defects', 'Measure how edges and local interactions change pinning and stability.'],
+  ['Thermal rates', 'Test wider trajectories and translation-aware prefactors before predicting lifetimes.'],
+  ['Calibrated current', 'Choose a material stack and validate the torque-to-current conversion.'],
+  ['Combined defect and edge', 'Resolve the interacting saddles rather than extrapolating from isolated controls.'],
 ]
 
 function chargeLabel(value: number) {
@@ -157,7 +159,10 @@ function FieldStability() {
         <strong>How the field gets there matters.</strong> An abrupt step from{' '}
         {fieldGate.pulse.initial_T} T to {fieldGate.pulse.target_T} T erased winding between{' '}
         {fieldGate.pulse.loss_interval_ps.join(' and ')} ps, even though a skyrmion relaxed
-        at {fieldGate.pulse.target_T} T survived. Three integration steps gave the same time bracket.
+        at {fieldGate.pulse.target_T} T survived. Three integration steps gave the same coarse bracket.
+        A separate 96 × 96 replay isolated the same single atomic triangle at 1.670–1.675 ps.
+        <a className="research-pilot-methods" href="https://github.com/rnepal2/spin-textures/blob/feature/skyrmion-research/research/skyrmion-dynamics/FIELD_FILM.md"
+          target="_blank" rel="noreferrer"> Time-resolved movie methods <ArrowUpRight size={13}/></a>
       </p>
       <p className="protection-note">
         This is a numerical bracket for one model and continuation protocol, not a
@@ -212,6 +217,52 @@ function BarrierStudy() {
   )
 }
 
+function FieldBarrierCrossover() {
+  const [low, high] = saddleSweep.bracket_T
+  const rows = saddleSweep.rows
+  const end = rows[rows.length - 1][0]
+  const x = (f: number) => 40 + 305 * (f - 4) / (end - 4)
+  const y = (e: number) => 125 - 2.65 * e
+  return (
+    <section className="research-field-gate" aria-labelledby="field-barrier-title">
+      <div className="field-gate-caption">Energy barriers · perpendicular field</div>
+      <h2 id="field-barrier-title">The cheaper route can flip</h2>
+      <p>
+        At {low} T, edge escape still costs less. At {high} T, interior collapse costs less.
+        The starting skyrmion and the two saddles were followed as the field changed.
+      </p>
+      <svg className="barrier-profile" viewBox="0 0 365 176" role="img"
+        aria-label={`Interior collapse and edge escape activation barriers cross between ${low} and ${high} tesla; this is not a crossover in rates.`}>
+        <rect x={x(low)} y="13" width={x(high) - x(low)} height="112" className="barrier-crossover-band" />
+        {[0,10,20,30,40].map((e) => (
+          <g key={e}>
+            <line x1={x(4)} x2={x(end)} y1={y(e)} y2={y(e)} className="trace-grid"/>
+            <text x="35" y={y(e) + 4} textAnchor="end">{e}</text>
+          </g>
+        ))}
+        <text x="21" y="12">meV</text>
+        {[4, (4+end)/2, end].map((f) => (
+          <text key={f} x={x(f)} y="142" textAnchor="middle">{f.toFixed(2).replace(/\.?0+$/, '')} T</text>
+        ))}
+        {[1, 2].map((column) => (
+          <g key={column} className={column === 1 ? 'barrier-collapse' : 'barrier-escape'}>
+            <polyline points={rows.map((row) => `${x(row[0])},${y(row[column])}`).join(' ')}/>
+            {rows.map((row) => <circle key={row[0]} cx={x(row[0])} cy={y(row[column])} r="2.3"/>)}
+          </g>
+        ))}
+        <g><line x1="43" x2="63" y1="163" y2="163" className="barrier-collapse"/><text x="69" y="167">Interior collapse</text></g>
+        <g><line x1="197" x2="217" y1="163" y2="163" className="barrier-escape"/><text x="223" y="167">Edge escape</text></g>
+      </svg>
+      <p className="protection-note">
+        This bracket applies to the two tracked pathways in the reference strip. It does not
+        say when either becomes faster at a given temperature.
+        <a href="https://github.com/rnepal2/spin-textures/blob/feature/skyrmion-research/research/skyrmion-dynamics/SADDLE_SWEEP.md"
+          target="_blank" rel="noreferrer"> Validation <ArrowUpRight size={13}/></a>
+      </p>
+    </section>
+  )
+}
+
 export function ResearchPage() {
   return (
     <div className="research-page">
@@ -227,9 +278,11 @@ export function ResearchPage() {
       </section>
       <FieldStability />
       <BarrierStudy />
+      <FieldBarrierCrossover />
+      <ResearchInterventions />
       <section className="research-lower" aria-labelledby="research-program-title">
         <div>
-          <h2 id="research-program-title">Planned experiments</h2>
+          <h2 id="research-program-title">What remains to test</h2>
           <p>A lattice-scale event can change the discrete winding when the local spin interpolation becomes ambiguous. The remaining experiments ask how competing pathways, temperature, and driving change the chances of that event.</p>
           <ul className="research-topics">
             {TOPICS.map(([name, detail]) => <li key={name}><strong>{name}</strong><span>{detail}</span></li>)}

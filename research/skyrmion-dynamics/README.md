@@ -33,4 +33,20 @@ Release gates are feature-branch commits. The production Pages workflow deploys 
 
 ## Latest field result
 
-See [the E2 field-stability report](FIELD_GATE.md) for the completed Spirit Hamiltonian comparison and the zero-temperature continuation bracket at three box sizes, plus converged field-pulse tests. Treat relaxation and finite-time pulses as separate protocols. The [E5 matched-barrier study](BARRIER_GATE.md) compares interior collapse and edge escape from the same relaxed state at 4 T. The next checks are dependence on field and temperature, and calibrated spin-torque simulations.
+The [Meromorphy working draft](ARTICLE_DRAFT.md) ties the tests together without publishing them. See [the E2 field-stability report](FIELD_GATE.md) for the completed Spirit Hamiltonian comparison and the zero-temperature continuation bracket at three box sizes, plus converged field-pulse tests. Treat relaxation and finite-time pulses as separate protocols. The [E5 matched-barrier study](BARRIER_GATE.md) compares interior collapse and edge escape from the same relaxed state at 4 T. [Continued saddles](SADDLE_SWEEP.md) bracket a reversal of the lower energy route in two strip widths. The [96 × 96 field replay](FIELD_FILM.md) pinpoints the modeled atomic event and distinguishes elapsed simulation time from reaction-coordinate progress.
+
+## First reproducible series
+
+- [E3 thermal pilot](thermal_notes.md): independent noise seeds, 1/2 fs refinement, confirmed/censored loss, and uncertainty. This does not determine low-temperature lifetimes or edge escape rates.
+- [E4 spin torque](current_report.md): matched periodic and open strips, low-drive transport, and stronger finite-pulse escape validated by charge flux. The torque input is field-equivalent, not a laboratory current threshold.
+- [E6 confinement and defects](defect_gate.md): clean width controls, synthetic localized anisotropy, pinning Hessians, and matched quasistatic loss outcomes. Pinning and defect-annihilation rates are distinct.
+- [Continuum normalization](PHASE_REFERENCE.md) and [selected two-dimensional relaxed phase candidates](PHASE_RELAXATION.md): independent reference calculations; full phase boundaries and mixed/tilted cell competition remain separate work.
+
+Regenerate the compact Research screen data after a simulation update:
+
+```sh
+python research/skyrmion-dynamics/export_research_pilots.py \
+  research/skyrmion-dynamics/results thermal-pilot.json frontend/src/data/researchPilots.json
+```
+
+The gates cover a first concrete test of each mechanism. Next validation: route-specific thermal prefactors or longer competing-risk ensembles in open strips, stack-specific torque calibration, and defect/edge combinations with a new saddle calculation. Do not use one saturated-film geometry to make universal switching claims.

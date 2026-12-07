@@ -1,0 +1,87 @@
+{
+  "size": 96,
+  "spirit_revision": "e82250d3b1441",
+  "temperature_K": 0,
+  "damping": 0.1,
+  "initial_field_T": 4,
+  "pulse_field_T": 8,
+  "pulse_duration_ps": 16,
+  "final_time_ps": 2.25,
+  "recovery_audited": false,
+  "timestep_runs": {
+    "0.001": {
+      "events": [
+        {
+          "sample_bracket_ps": [
+            1.67,
+            1.68
+          ],
+          "triangle_ji": [
+            [
+              48,
+              48
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              49,
+              48
+            ]
+          ],
+          "determinant_before_after": [
+            -0.07321730277453431,
+            0.13041367052481567
+          ],
+          "denominator_before_after": [
+            -0.4964204585960652,
+            -0.48860386864400285
+          ]
+        }
+      ],
+      "final_q": 0.0,
+      "final_min_mz": 0.9900045586140351,
+      "max_norm_error": 1.2922996006636822e-13,
+      "dense_output_interval_ps": 0.01,
+      "dense_output_end_ps": 2.25
+    },
+    "0.0005": {
+      "events": [
+        {
+          "sample_bracket_ps": [
+            1.67,
+            1.675
+          ],
+          "triangle_ji": [
+            [
+              48,
+              48
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              49,
+              48
+            ]
+          ],
+          "determinant_before_after": [
+            -0.08259778523095354,
+            0.016506402620623934
+          ],
+          "denominator_before_after": [
+            -0.49544251049776,
+            -0.49981834444924145
+          ]
+        }
+      ],
+      "final_q": 9.59412110944941e-18,
+      "final_min_mz": 0.9899727622096183,
+      "max_norm_error": 2.681188604469753e-13,
+      "dense_output_interval_ps": 0.005,
+      "dense_output_end_ps": 2.25
+    }
+  }
+}
