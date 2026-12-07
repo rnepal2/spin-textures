@@ -1,0 +1,340 @@
+{
+  "balanced_primary_prefix": 24,
+  "totals": {
+    "primary": {
+      "runs": 840,
+      "events": 418,
+      "any_sample_rebound": 71
+    },
+    "zero_noise": {
+      "runs": 7,
+      "events": 0,
+      "any_sample_rebound": 0
+    },
+    "paired_dt": {
+      "runs": 24,
+      "events": 20,
+      "any_sample_rebound": 4
+    },
+    "size": {
+      "runs": 24,
+      "events": 19,
+      "any_sample_rebound": 7
+    }
+  },
+  "paired_dt": {
+    "7 T / 30 K": {
+      "n": 8,
+      "same_status": 8,
+      "same_status_and_time": 6
+    },
+    "8 T / 10 K": {
+      "n": 8,
+      "same_status": 8,
+      "same_status_and_time": 7
+    },
+    "6 T / 60 K": {
+      "n": 8,
+      "same_status": 5,
+      "same_status_and_time": 3
+    }
+  },
+  "sensitivity_size": {
+    "7 T / 30 K": {
+      "n48": 24,
+      "events48": 20,
+      "n64": 12,
+      "events64": 9,
+      "exact95_64": [
+        0.4281415381218108,
+        0.9451393554720072
+      ],
+      "fisher_p": 0.6639468690702088
+    },
+    "6 T / 60 K": {
+      "n48": 24,
+      "events48": 21,
+      "n64": 12,
+      "events64": 10,
+      "exact95_64": [
+        0.5158622513140328,
+        0.9791374745399076
+      ],
+      "fisher_p": 1.0
+    }
+  },
+  "simultaneous_50_percent_side": {
+    "4 T / 10 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "4 T / 20 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "4 T / 30 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "4 T / 40 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "4 T / 60 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "5 T / 10 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "5 T / 20 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "5 T / 30 K": {
+      "ci95_familywise": [
+        2.977209588022378e-05,
+        0.3357775334325417
+      ],
+      "side": "low"
+    },
+    "5 T / 40 K": {
+      "ci95_familywise": [
+        0.0016280278495972513,
+        0.3976235977678245
+      ],
+      "side": "low"
+    },
+    "5 T / 60 K": {
+      "ci95_familywise": [
+        0.08777035094737219,
+        0.6715853867735324
+      ],
+      "side": "uncertain"
+    },
+    "6 T / 10 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "6 T / 20 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "6 T / 30 K": {
+      "ci95_familywise": [
+        0.03073286074297153,
+        0.5487065468511232
+      ],
+      "side": "uncertain"
+    },
+    "6 T / 40 K": {
+      "ci95_familywise": [
+        0.2572099288973817,
+        0.8631702739211298
+      ],
+      "side": "uncertain"
+    },
+    "6 T / 60 K": {
+      "ci95_familywise": [
+        0.547618715993081,
+        0.9926557166986959
+      ],
+      "side": "high"
+    },
+    "6.5 T / 10 K": {
+      "ci95_familywise": [
+        0.0,
+        0.26054571175491603
+      ],
+      "side": "low"
+    },
+    "6.5 T / 20 K": {
+      "ci95_familywise": [
+        0.0016280278495972513,
+        0.3976235977678245
+      ],
+      "side": "low"
+    },
+    "6.5 T / 30 K": {
+      "ci95_familywise": [
+        0.32841461322646937,
+        0.9122296490526287
+      ],
+      "side": "uncertain"
+    },
+    "6.5 T / 40 K": {
+      "ci95_familywise": [
+        0.4976426587665565,
+        0.9827461541229198
+      ],
+      "side": "uncertain"
+    },
+    "6.5 T / 60 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "7 T / 10 K": {
+      "ci95_familywise": [
+        2.977209588022378e-05,
+        0.3357775334325417
+      ],
+      "side": "low"
+    },
+    "7 T / 20 K": {
+      "ci95_familywise": [
+        0.16421716678371287,
+        0.7755856253914724
+      ],
+      "side": "uncertain"
+    },
+    "7 T / 30 K": {
+      "ci95_familywise": [
+        0.4976426587665565,
+        0.9827461541229198
+      ],
+      "side": "uncertain"
+    },
+    "7 T / 40 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "7 T / 60 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "7.5 T / 10 K": {
+      "ci95_familywise": [
+        0.13682972607887134,
+        0.7427900711026199
+      ],
+      "side": "uncertain"
+    },
+    "7.5 T / 20 K": {
+      "ci95_familywise": [
+        0.6642224665674604,
+        0.9999702279041198
+      ],
+      "side": "high"
+    },
+    "7.5 T / 30 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "7.5 T / 40 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "7.5 T / 60 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "8 T / 10 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "8 T / 20 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "8 T / 30 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "8 T / 40 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    },
+    "8 T / 60 K": {
+      "ci95_familywise": [
+        0.739454288245086,
+        1.0
+      ],
+      "side": "high"
+    }
+  },
+  "primary_by_temperature": {
+    "10.0": {
+      "runs": 168,
+      "events": 35,
+      "any_sample_rebound": 0
+    },
+    "20.0": {
+      "runs": 168,
+      "events": 60,
+      "any_sample_rebound": 0
+    },
+    "30.0": {
+      "runs": 168,
+      "events": 90,
+      "any_sample_rebound": 0
+    },
+    "40.0": {
+      "runs": 168,
+      "events": 108,
+      "any_sample_rebound": 0
+    },
+    "60.0": {
+      "runs": 168,
+      "events": 125,
+      "any_sample_rebound": 71
+    }
+  }
+}

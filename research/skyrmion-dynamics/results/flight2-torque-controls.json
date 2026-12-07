@@ -1,0 +1,272 @@
+{
+  "total_cases": 65,
+  "zero_control": [
+    {
+      "geometry": "periodic",
+      "rows": 48,
+      "drift_nm": 1.1610764068119797e-07
+    },
+    {
+      "geometry": "open",
+      "rows": 48,
+      "drift_nm": 1.0284902091050153e-06
+    },
+    {
+      "geometry": "open",
+      "rows": 64,
+      "drift_nm": 3.0683823253298192e-06
+    }
+  ],
+  "maximal_low_drive_sign_symmetry_error": 8.307565216410318e-05,
+  "max_low_drive_bulk_slope_spread": 0.0006418265211630269,
+  "weak_late_angles_deg": {
+    "periodic-48": 82.86744103524752,
+    "open-48": 74.68057994597513,
+    "open-64": 82.32279002579808
+  },
+  "timestep": [
+    {
+      "geometry": "periodic",
+      "rows": 48,
+      "mT": 50.0,
+      "speed_error_ms": 8.348877145181177e-14,
+      "angle_error_deg": 3.2457592169521376e-11,
+      "coarse_outcome": "retained_translated",
+      "fine_outcome": "retained_translated"
+    },
+    {
+      "geometry": "periodic",
+      "rows": 48,
+      "mT": -200.0,
+      "speed_error_ms": 7.460698725481052e-13,
+      "angle_error_deg": 3.3310243452433497e-11,
+      "coarse_outcome": "retained_translated",
+      "fine_outcome": "retained_translated"
+    },
+    {
+      "geometry": "periodic",
+      "rows": 48,
+      "mT": 1000.0,
+      "speed_error_ms": 1.1795009413617663e-11,
+      "angle_error_deg": 4.0458303374180105e-11,
+      "coarse_outcome": "retained_translated",
+      "fine_outcome": "retained_translated"
+    },
+    {
+      "geometry": "open",
+      "rows": 48,
+      "mT": 50.0,
+      "speed_error_ms": 4.9178439098795934e-12,
+      "angle_error_deg": 7.261746759468224e-12,
+      "coarse_outcome": "retained_translated",
+      "fine_outcome": "retained_translated"
+    },
+    {
+      "geometry": "open",
+      "rows": 48,
+      "mT": -200.0,
+      "speed_error_ms": 2.0470736217248486e-11,
+      "angle_error_deg": 9.734435479913373e-12,
+      "coarse_outcome": "retained_translated",
+      "fine_outcome": "retained_translated"
+    },
+    {
+      "geometry": "open",
+      "rows": 48,
+      "mT": 1000.0,
+      "speed_error_ms": 8.245137905760203e-11,
+      "angle_error_deg": 4.7421622184629086e-11,
+      "coarse_outcome": "lost_and_recovered_background",
+      "fine_outcome": "lost_and_recovered_background"
+    },
+    {
+      "geometry": "open",
+      "rows": 64,
+      "mT": 50.0,
+      "speed_error_ms": 4.005684672847565e-12,
+      "angle_error_deg": 1.5091927707544528e-11,
+      "coarse_outcome": "retained_translated",
+      "fine_outcome": "retained_translated"
+    },
+    {
+      "geometry": "open",
+      "rows": 64,
+      "mT": -200.0,
+      "speed_error_ms": 1.5049295143398922e-11,
+      "angle_error_deg": 1.7138290786533616e-11,
+      "coarse_outcome": "retained_translated",
+      "fine_outcome": "retained_translated"
+    },
+    {
+      "geometry": "open",
+      "rows": 64,
+      "mT": 1000.0,
+      "speed_error_ms": 3.865352482534945e-12,
+      "angle_error_deg": 5.221068022365216e-11,
+      "coarse_outcome": "lost_and_recovered_background",
+      "fine_outcome": "lost_and_recovered_background"
+    }
+  ],
+  "open_losses": [
+    [
+      48,
+      1.0,
+      0.004,
+      [
+        36.0,
+        37.0
+      ]
+    ],
+    [
+      48,
+      -1.0,
+      0.004,
+      [
+        36.0,
+        37.0
+      ]
+    ],
+    [
+      64,
+      1.0,
+      0.004,
+      [
+        49.0,
+        50.0
+      ]
+    ],
+    [
+      64,
+      -1.0,
+      0.004,
+      [
+        49.0,
+        50.0
+      ]
+    ],
+    [
+      48,
+      1.0,
+      0.002,
+      [
+        36.0,
+        37.0
+      ]
+    ],
+    [
+      64,
+      1.0,
+      0.002,
+      [
+        49.0,
+        50.0
+      ]
+    ]
+  ],
+  "strong_periodic": [
+    {
+      "drive_T": 1.5,
+      "pulse_ps": 60,
+      "timestep_fs": 4.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": -1.5,
+      "pulse_ps": 60,
+      "timestep_fs": 4.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": 2.0,
+      "pulse_ps": 60,
+      "timestep_fs": 4.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": -2.0,
+      "pulse_ps": 60,
+      "timestep_fs": 4.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": 3.0,
+      "pulse_ps": 60,
+      "timestep_fs": 4.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": -3.0,
+      "pulse_ps": 60,
+      "timestep_fs": 4.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": 2.0,
+      "pulse_ps": 60,
+      "timestep_fs": 2.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": 3.0,
+      "pulse_ps": 60,
+      "timestep_fs": 2.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": 3.0,
+      "pulse_ps": 60,
+      "timestep_fs": 1.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": 3.0,
+      "pulse_ps": 120,
+      "timestep_fs": 4.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    },
+    {
+      "drive_T": 3.0,
+      "pulse_ps": 120,
+      "timestep_fs": 2.0,
+      "classification": "retained_translated",
+      "half_Q_crossing_ps": null
+    }
+  ],
+  "extended_recovery_controls": {
+    "cases": 5,
+    "first_narrow_background_match": [
+      {
+        "drive_mT": 500.0,
+        "step_fs": 4.0,
+        "background_match_ps": 115.0
+      },
+      {
+        "drive_mT": -500.0,
+        "step_fs": 4.0,
+        "background_match_ps": 115.0
+      },
+      {
+        "drive_mT": 500.0,
+        "step_fs": 2.0,
+        "background_match_ps": 115.0
+      }
+    ]
+  },
+  "matched_replay_controls": {
+    "physical_time_ps": 116,
+    "open_half_charge_ps": [
+      49.0,
+      50.0
+    ]
+  }
+}

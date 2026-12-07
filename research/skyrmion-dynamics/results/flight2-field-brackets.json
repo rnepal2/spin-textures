@@ -1,0 +1,304 @@
+{
+  "n_primary": 370,
+  "n_total": 474,
+  "outcomes": {
+    "retained": 164,
+    "lost": 206
+  },
+  "n_controls_matching": 104,
+  "observed_loss_timing_primary": {
+    "after_return": 65,
+    "by_return": 141
+  },
+  "observed_intervals": [
+    {
+      "peak_T": 6.5,
+      "widths_ps": [
+        2.59,
+        2.62
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 6.75,
+      "widths_ps": [
+        1.97,
+        2.0
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 6.875,
+      "widths_ps": [
+        1.81,
+        1.84
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.0,
+      "widths_ps": [
+        1.66,
+        1.69
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.125,
+      "widths_ps": [
+        1.56,
+        1.59
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.25,
+      "widths_ps": [
+        1.47,
+        1.5
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.375,
+      "widths_ps": [
+        1.41,
+        1.44
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.5,
+      "widths_ps": [
+        1.34,
+        1.38
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.625,
+      "widths_ps": [
+        1.28,
+        1.31
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.75,
+      "widths_ps": [
+        1.22,
+        1.25
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 7.875,
+      "widths_ps": [
+        1.16,
+        1.19
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 8.0,
+      "widths_ps": [
+        1.12,
+        1.16
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 8.125,
+      "widths_ps": [
+        1.06,
+        1.09
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 8.25,
+      "widths_ps": [
+        1.03,
+        1.06
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 8.375,
+      "widths_ps": [
+        1.0,
+        1.03
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 8.5,
+      "widths_ps": [
+        0.97,
+        1.0
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 9.0,
+      "widths_ps": [
+        0.84,
+        0.88
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 9.5,
+      "widths_ps": [
+        0.75,
+        0.78
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "peak_T": 10.0,
+      "widths_ps": [
+        0.69,
+        0.72
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    }
+  ],
+  "amplitude_intervals": [
+    {
+      "width_ps": 0.75,
+      "peaks_T": [
+        9.641,
+        9.657
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "width_ps": 1.0,
+      "peaks_T": [
+        8.407,
+        8.422
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "width_ps": 1.25,
+      "peaks_T": [
+        7.688,
+        7.704
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "width_ps": 2.0,
+      "peaks_T": [
+        6.719,
+        6.75
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "width_ps": 4.0,
+      "peaks_T": [
+        6.438,
+        6.454
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "width_ps": 8.0,
+      "peaks_T": [
+        6.438,
+        6.454
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    },
+    {
+      "width_ps": 16.0,
+      "peaks_T": [
+        6.438,
+        6.454
+      ],
+      "outcomes": [
+        "retained",
+        "lost"
+      ]
+    }
+  ],
+  "full_matrix_sha256": "5ce6fccae4ef3c26cf86395822b0785c5d6b126e80d5c08535fd5efc0ce32c7e"
+}

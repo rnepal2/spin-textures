@@ -1,0 +1,63 @@
+{
+  "engine": "Spirit SIB",
+  "revision": "e82250d3b1441",
+  "cases": [
+    {
+      "peak_T": 6.438,
+      "width_ps": 4.0,
+      "size": 64,
+      "dt_ps": 0.001,
+      "recovery_ps": 12.0,
+      "temperature_K": 0,
+      "final": "retained",
+      "t_final_ps": 16.0,
+      "final_q": -0.9999999999999991,
+      "min_mz": -0.9812949575509425,
+      "max_norm_error": 1.1068923555512811e-13,
+      "branch_events": []
+    },
+    {
+      "peak_T": 6.454,
+      "width_ps": 4.0,
+      "size": 64,
+      "dt_ps": 0.001,
+      "recovery_ps": 12.0,
+      "temperature_K": 0,
+      "final": "lost",
+      "t_final_ps": 16.0,
+      "final_q": -9.91692241054789e-21,
+      "min_mz": 0.9999968452305302,
+      "max_norm_error": 1.1646239528317892e-13,
+      "branch_events": [
+        {
+          "time_ps": [
+            3.35,
+            3.4
+          ],
+          "determinants": [
+            -0.21805027085250578,
+            0.28857867178780505
+          ],
+          "denominators": [
+            -0.4678448257570853,
+            -0.4430491791433242
+          ],
+          "triangle_ji": [
+            [
+              32,
+              32
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              33,
+              32
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

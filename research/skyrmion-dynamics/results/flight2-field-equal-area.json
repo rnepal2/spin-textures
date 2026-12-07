@@ -1,0 +1,37 @@
+{
+  "initial_bias_T": 4.0,
+  "matched_excess_area_T_ps": 4.5,
+  "cases": [
+    {
+      "peak_T": 7.0,
+      "width_ps": 1.5,
+      "net_field_work_meV": 48.16015229456927,
+      "outcome": "retained",
+      "jump_brackets_ps": []
+    },
+    {
+      "peak_T": 8.5,
+      "width_ps": 1.0,
+      "net_field_work_meV": 61.60550052645863,
+      "outcome": "lost",
+      "jump_brackets_ps": [
+        [
+          2.1,
+          2.125
+        ]
+      ]
+    },
+    {
+      "peak_T": 10.0,
+      "width_ps": 0.75,
+      "net_field_work_meV": 70.37994088962081,
+      "outcome": "lost",
+      "jump_brackets_ps": [
+        [
+          1.725,
+          1.75
+        ]
+      ]
+    }
+  ]
+}
