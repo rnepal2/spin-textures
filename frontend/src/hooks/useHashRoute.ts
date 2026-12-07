@@ -9,6 +9,7 @@ function parseHash(): Route {
   if (parts.length === 0) return { name: 'explore', id: 'skyrmion' }
   if (parts[0] === 'compare') return { name: 'compare' }
   if (parts[0] === 'methodology') return { name: 'methodology' }
+  if (parts[0] === 'research') return { name: 'research' }
   if (['explore', 'object'].includes(parts[0]) && parts[1] && isTextureId(parts[1])) {
     return { name: 'explore', id: parts[1] }
   }

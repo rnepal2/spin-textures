@@ -1,10 +1,11 @@
-import { Atom, BookOpen, Columns3, Compass } from 'lucide-react'
+import { Atom, BookOpen, Columns3, Compass, FlaskConical } from 'lucide-react'
 
 import type { Route } from '../types'
 
 const NAV_ITEMS = [
   { href: '#/explore/skyrmion', label: 'Explore', icon: Compass, route: 'explore' },
   { href: '#/compare', label: 'Compare', icon: Columns3, route: 'compare' },
+  { href: '#/research', label: 'Research', icon: FlaskConical, route: 'research' },
   { href: '#/methodology', label: 'Methods', icon: BookOpen, route: 'methodology' },
 ] as const
 

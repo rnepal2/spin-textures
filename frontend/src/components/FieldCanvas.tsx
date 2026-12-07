@@ -12,6 +12,8 @@ export type CameraPreset = 'oblique' | 'top'
 type FieldCanvasProps = {
   grid: SpinGrid
   metrics?: TopologyMetrics
+  densityScale?: number
+  fitTopView?: boolean
   arrows?: boolean
   compact?: boolean
   mode?: FieldViewMode
@@ -111,11 +113,12 @@ function colorTexture(
   grid: SpinGrid,
   metrics: TopologyMetrics | undefined,
   mode: FieldViewMode,
+  densityScale: number | undefined,
 ) {
   const data = new Uint8Array(grid.size * grid.size * 4)
-  const maxAbs = metrics
+  const maxAbs = densityScale ?? (metrics
     ? Math.max(Math.abs(metrics.qMin), Math.abs(metrics.qMax), 1e-9)
-    : 1
+    : 1)
 
   for (let index = 0; index < grid.spins.length; index += 1) {
     const spin = grid.spins[index]
@@ -235,6 +238,8 @@ function setCamera(state: ViewerState, preset: CameraPreset) {
 export function FieldCanvas({
   grid,
   metrics,
+  densityScale,
+  fitTopView = false,
   arrows = true,
   compact = false,
   mode = 'spin',
@@ -419,15 +424,19 @@ export function FieldCanvas({
     if (!state || size.width <= 1 || size.height <= 1) return
     state.renderer.setSize(size.width, size.height, false)
     state.camera.aspect = size.width / size.height
+    const topHalfSpan = (PLANE_SIZE * 0.55) / Math.min(state.camera.aspect, 1)
+    state.camera.fov = fitTopView && cameraPreset === 'top'
+      ? THREE.MathUtils.radToDeg(2 * Math.atan(topHalfSpan / 7.8))
+      : compact ? 34 : 32
     state.camera.updateProjectionMatrix()
     state.render()
-  }, [size.height, size.width])
+  }, [cameraPreset, compact, fitTopView, size.height, size.width])
 
   useEffect(() => {
     const state = viewerRef.current
     if (!state) return
     state.texture?.dispose()
-    state.texture = colorTexture(grid, metrics, mode)
+    state.texture = colorTexture(grid, metrics, mode, densityScale)
     state.plane.material.map = state.texture
     state.plane.material.emissiveMap = mode === 'density' ? state.texture : null
     state.plane.material.emissive.set(mode === 'density' ? '#3a3a3a' : '#000000')
@@ -436,7 +445,7 @@ export function FieldCanvas({
     state.gridHelper.visible = mode !== 'density'
     buildArrows(state, grid, compact, arrows && mode !== 'density')
     state.render()
-  }, [arrows, compact, grid, metrics, mode])
+  }, [arrows, compact, densityScale, grid, metrics, mode])
 
   useEffect(() => {
     const state = viewerRef.current

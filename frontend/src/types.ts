@@ -61,3 +61,4 @@ export type Route =
   | { name: 'explore'; id: TextureId }
   | { name: 'compare' }
   | { name: 'methodology' }
+  | { name: 'research' }

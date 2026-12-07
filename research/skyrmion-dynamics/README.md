@@ -20,6 +20,8 @@ The site uses the shorter project title above. Cite the dissertation as [Stabili
 
 Keep a separate figure track for [DMI symmetry and equilibrium phase diagrams](https://doi.org/10.1103/PhysRevB.93.064428), [boundary nucleation](https://doi.org/10.1103/PhysRevMaterials.2.124401), and [regular and in-plane textures at DMI interfaces](https://doi.org/10.1103/PhysRevB.104.064417). Begin with the published axes and normalization, then obtain original data/scripts or reproduce the energy comparisons using the paper's Hamiltonian. Record figure number, parameters, and reproduction or reuse status. Equilibrium phase boundaries and isolated-skyrmion metastability thresholds answer different questions and need separate plots.
 
+The initial reproduction targets are Figs. 3, 6 and 9 of [Güngördü et al.](https://arxiv.org/pdf/1510.04262#page=5), spanning pure Rashba/Dresselhaus, mixed Rashba–Dresselhaus, and tilted Rashba cases. Use the published axes AₛJ/D² and HJ/D². Compare the spiral, ferromagnetic, skyrmion lattice, and square-cell candidates after optimizing the cell as in Appendix E. Check energy differences and convergence near crossings before plotting boundaries. The Research page links to the source figures while this work is pending.
+
 ## First production run
 
 1. Cross-check the reference model against a pinned [Spirit](https://doi.org/10.1103/PhysRevB.99.224414) build on identical states. Use Spirit for production relaxation, LLG and GNEB after matching geometry, anisotropy sign, DMI bond orientation, and energy normalization. Keep the small NumPy model as an independent reference.

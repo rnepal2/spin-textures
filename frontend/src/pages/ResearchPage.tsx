@@ -1,0 +1,183 @@
+import { useMemo, useState } from 'react'
+import { ArrowUpRight, Move3D, Waves } from 'lucide-react'
+
+import { FieldCanvas, type FieldViewMode } from '../components/FieldCanvas'
+import { referencesFor } from '../data/references'
+import {
+  deformation, protectionGrid, SAMPLE_COUNT, type GeometryExperiment,
+} from '../sim/protection'
+import { computeTopology } from '../sim/topology'
+import './ResearchPage.css'
+
+const EXPERIMENTS = [
+  { id: 'deform', name: 'Smooth deformation', boundary: 'Fixed boundary', control: 'Stretch factor' },
+  { id: 'escape', name: 'Edge escape', boundary: 'Open boundary', control: 'Core displacement' },
+] as const
+
+const TOPICS = [
+  ['Magnetic field stability', 'Follow a relaxed skyrmion as the perpendicular field increases.'],
+  ['Thermal stability', 'Measure survival over time across fields and temperatures.'],
+  ['Current-driven dynamics', 'Compare motion, deformation and loss under spin torque.'],
+  ['Energy landscapes', 'Resolve competing pathways for collapse and escape.'],
+  ['Confinement and defects', 'Measure how edges and local interactions change pinning and stability.'],
+]
+
+function chargeLabel(value: number) {
+  return Math.abs(value) < 0.0005 ? '0.000' : value.toFixed(3).replace('-', '−')
+}
+
+function ChargeTrace({ trace, sample, experiment }: {
+  trace: ReturnType<typeof computeTopology>[]
+  sample: number
+  experiment: GeometryExperiment
+}) {
+  const x = (index: number) => 34 + 266 * index / (trace.length - 1)
+  const y = (q: number) => 17 - 93 * q
+  const series = (key: 'solidAngleQ' | 'finiteDifferenceQ') =>
+    trace.map((point, index) => `${x(index)},${y(point[key])}`).join(' ')
+
+  return (
+    <svg className="protection-trace" viewBox="0 0 314 146" role="img"
+      aria-label="Lattice and finite-difference charge across the selected parameter sweep">
+      {[0, -0.5, -1].map((value) => (
+        <g key={value}>
+          <line x1="34" x2="300" y1={y(value)} y2={y(value)} className="trace-grid" />
+          <text x="27" y={y(value) + 4} textAnchor="end">{value}</text>
+        </g>
+      ))}
+      <line x1={x(sample)} x2={x(sample)} y1="11" y2="116" className="trace-cursor" />
+      <polyline points={series('solidAngleQ')} className="trace-lattice" />
+      <polyline points={series('finiteDifferenceQ')} className="trace-continuum" />
+      <circle cx={x(sample)} cy={y(trace[sample].solidAngleQ)} r="3.5" className="trace-marker" />
+      <text x="34" y="138">{experiment === 'deform' ? '1.00×' : '0.00'}</text>
+      <text x="300" y="138" textAnchor="end">
+        {experiment === 'deform' ? '1.80×' : deformation('escape', 1).shift.toFixed(2)}
+      </text>
+    </svg>
+  )
+}
+
+function ProtectionExperiment() {
+  const [experiment, setExperiment] = useState<GeometryExperiment>('deform')
+  const [sample, setSample] = useState(0)
+  const [view, setView] = useState<FieldViewMode>('spin')
+  const definition = EXPERIMENTS.find(({ id }) => id === experiment) ?? EXPERIMENTS[0]
+  const fraction = sample / (SAMPLE_COUNT - 1)
+  const grid = useMemo(() => protectionGrid(experiment, fraction), [experiment, fraction])
+  const trace = useMemo(() => Array.from({ length: SAMPLE_COUNT }, (_, index) =>
+    computeTopology(protectionGrid(experiment, index / (SAMPLE_COUNT - 1))),
+  ), [experiment])
+  const metrics = trace[sample]
+  const densityScale = Math.max(...trace.map(({ qMin, qMax }) =>
+    Math.max(Math.abs(qMin), Math.abs(qMax))),
+  )
+  const { stretch, shift } = deformation(experiment, fraction)
+  const controlValue = experiment === 'deform' ? `${stretch.toFixed(2)}×` : `${shift.toFixed(2)}`
+
+  return (
+    <section aria-labelledby="protection-title">
+      <header className="research-section-heading">
+        <h2 id="protection-title">What does topology protect?</h2>
+        <p>A smooth unit-spin field with a fixed, uniform boundary keeps its winding. An open edge allows winding to leave the observed region.</p>
+      </header>
+      <div className="protection-workspace">
+        <div className="protection-viewer">
+          <div className="protection-viewer-bar">
+            <span>{definition.boundary}</span>
+            <div className="protection-views" role="group" aria-label="Research visualization">
+              <button type="button" title="3D spins" aria-label="3D spins" aria-pressed={view === 'spin'}
+                onClick={() => setView('spin')}><Move3D size={17} /></button>
+              <button type="button" title="Charge density" aria-label="Charge density" aria-pressed={view === 'density'}
+                onClick={() => setView('density')}><Waves size={17} /></button>
+            </div>
+          </div>
+          <FieldCanvas grid={grid} metrics={metrics} mode={view} densityScale={densityScale} fitTopView
+            cameraPreset={view === 'density' ? 'top' : 'oblique'} />
+          <div className="protection-legend">
+            <span>{view === 'spin' ? 'Out-of-plane spin' : 'Topological charge density'}</span>
+            <span>{view === 'spin' ? '−1 red · +1 blue' : `−${densityScale.toFixed(1)} blue · +${densityScale.toFixed(1)} pink`}</span>
+          </div>
+        </div>
+        <div className="protection-inspector">
+          <div className="protection-modes" role="group" aria-label="Geometric experiment">
+            {EXPERIMENTS.map(({ id, name }) => (
+              <button key={id} type="button" aria-pressed={experiment === id} onClick={() => {
+                if (id !== experiment) {
+                  setExperiment(id)
+                  setSample(0)
+                }
+              }}>{name}</button>
+            ))}
+          </div>
+          <label className="protection-slider">
+            <span>{definition.control} <output>{controlValue}</output></span>
+            <input type="range" min="0" max={SAMPLE_COUNT - 1} value={sample}
+              aria-label={definition.control} aria-valuetext={controlValue}
+              onChange={(event) => setSample(event.currentTarget.valueAsNumber)} />
+          </label>
+          <dl className="protection-readouts">
+            <div><dt>Lattice Q</dt><dd>{chargeLabel(metrics.solidAngleQ)}</dd></div>
+            <div><dt>Finite-difference Q</dt><dd>{chargeLabel(metrics.finiteDifferenceQ)}</dd></div>
+          </dl>
+          <ChargeTrace trace={trace} sample={sample} experiment={experiment} />
+          <p className="protection-caption">
+            {experiment === 'deform'
+              ? 'One axis stretches as the other contracts. The far field stays fixed.'
+              : 'The texture crosses the right edge. The finite-difference integral also omits the outermost sites.'}
+          </p>
+        </div>
+      </div>
+      <p className="protection-note">
+        Analytic fields on an {grid.size} × {grid.size} square grid. The sweep coordinate is geometric, with no physical time scale.
+        <a href="#/methodology"> Charge definitions <ArrowUpRight size={13} /></a>
+      </p>
+    </section>
+  )
+}
+
+const SOURCES = referencesFor(['nepal2019', 'gungordu2016', 'raeliarijaona2018', 'sandhoefner2021'])
+
+export function ResearchPage() {
+  return (
+    <div className="research-page">
+      <header className="research-heading">
+        <h1>Stability and Dynamics of Magnetic Skyrmions</h1>
+        <p>How spin textures keep their winding, how they disappear, and what determines how long they survive.</p>
+      </header>
+      <ProtectionExperiment />
+      <section className="research-concepts" aria-label="Three meanings of stability">
+        <div><h3>Topological protection</h3><p>Conservation of winding under smooth, fixed-boundary deformation.</p></div>
+        <div><h3>Energetic stability</h3><p>The energy barrier along an available path out of a metastable state.</p></div>
+        <div><h3>Dynamical stability</h3><p>Survival under a given perturbation over a specified time.</p></div>
+      </section>
+      <section className="research-lower" aria-labelledby="research-program-title">
+        <div>
+          <h2 id="research-program-title">Planned experiments</h2>
+          <p>The first atomistic study will track bulk collapse in a periodic triangular lattice. An interior lattice-scale event can change the discrete winding when the local spin interpolation becomes ambiguous.</p>
+          <ul className="research-topics">
+            {TOPICS.map(([name, detail]) => <li key={name}><strong>{name}</strong><span>{detail}</span></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>Dissertation and papers</h2>
+          <p>
+            The <a href="https://arxiv.org/pdf/1510.04262#page=5" target="_blank" rel="noreferrer">
+              published phase diagrams
+            </a> compare equilibrium states as anisotropy and field vary. The field-collapse study
+            asks how far a single metastable texture persists.
+          </p>
+          <ul className="research-sources">
+            {SOURCES.map((source) => (
+              <li key={source.href}>
+                <a href={source.href} target="_blank" rel="noreferrer">
+                  <span><strong>{source.title}</strong><small>{source.authors} · {source.venue}</small></span>
+                  <ArrowUpRight size={15} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  )
+}
