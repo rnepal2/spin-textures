@@ -1,0 +1,368 @@
+{
+  "sigma_nm": 0.85,
+  "field_T": 4,
+  "periodic": true,
+  "cases": [
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 86.83322043294567,
+      "min_energy_meV": 49.146770882046965,
+      "residual_meV": 4.218875655827811e-11,
+      "min_residual_meV": 4.6231934045729726e-08,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -7.384532261166268,
+        0.31564685740586146,
+        0.3156468574058766
+      ],
+      "min_eigenvalues_meV": [
+        1.7495248541684943e-08,
+        1.7495259333938817e-08,
+        0.36266164901760656
+      ],
+      "FD_negative_curvature_meV": -7.3845231251349706,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": -1.0000000000000002,
+          "min_sz": -0.9797076378368936,
+          "core_offset_nm": 0.0002629805432374557,
+          "result": "retained",
+          "E_meV": 49.14677088204738,
+          "max_tangent_residual_meV": 1.0365174441625993e-07,
+          "iterations": 64
+        },
+        {
+          "B_T": 4.0,
+          "Q": -3.9234722649334744e-33,
+          "min_sz": 0.9999999999999997,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 1.6788290087385063e-13,
+          "max_tangent_residual_meV": 9.502737143184863e-08,
+          "iterations": 47
+        }
+      ],
+      "barrier_meV": 37.6864495508987,
+      "size": 48,
+      "amplitude_meV": 0.0,
+      "newton_iterations": 2
+    },
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 84.68221660412297,
+      "min_energy_meV": 43.896028230086344,
+      "residual_meV": 1.1493344482342512e-12,
+      "min_residual_meV": 7.224004456939233e-08,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -8.042604295014293,
+        0.4116622591077164,
+        0.41166225910771936
+      ],
+      "min_eigenvalues_meV": [
+        0.005390309197712667,
+        0.005390309197725164,
+        0.38676766003086477
+      ],
+      "FD_negative_curvature_meV": -8.042593707260595,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": 0.0,
+          "min_sz": 0.9999999999999998,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 2.0330702774191806e-14,
+          "max_tangent_residual_meV": 1.2365567181037313e-07,
+          "iterations": 50
+        },
+        {
+          "B_T": 4.0,
+          "Q": -1.0,
+          "min_sz": -0.9789320244668542,
+          "core_offset_nm": 0.000267214042390997,
+          "result": "retained",
+          "E_meV": 43.89602823008613,
+          "max_tangent_residual_meV": 1.2876020147371145e-07,
+          "iterations": 65
+        }
+      ],
+      "barrier_meV": 40.78618837403663,
+      "size": 48,
+      "amplitude_meV": -0.125,
+      "newton_iterations": 3
+    },
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 82.48305788610844,
+      "min_energy_meV": 38.60493699437602,
+      "residual_meV": 6.453586540687206e-13,
+      "min_residual_meV": 8.585859916778258e-08,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -8.66928099209783,
+        0.5073025335574641,
+        0.507302533557484
+      ],
+      "min_eigenvalues_meV": [
+        0.010484026607844312,
+        0.010484026607864278,
+        0.41090078272804725
+      ],
+      "FD_negative_curvature_meV": -8.669268971238528,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": -1.0,
+          "min_sz": -0.9781160701078061,
+          "core_offset_nm": 0.00027078255180964383,
+          "result": "retained",
+          "E_meV": 38.604936994376175,
+          "max_tangent_residual_meV": 1.2162824792255044e-07,
+          "iterations": 66
+        },
+        {
+          "B_T": 4.0,
+          "Q": 0.0,
+          "min_sz": 0.9999999999999997,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 2.8015975747173487e-14,
+          "max_tangent_residual_meV": 1.478649133399734e-07,
+          "iterations": 50
+        }
+      ],
+      "barrier_meV": 43.87812089173242,
+      "size": 48,
+      "amplitude_meV": -0.25,
+      "newton_iterations": 3
+    },
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 80.23041084297813,
+      "min_energy_meV": 33.27340969774221,
+      "residual_meV": 8.816511930037612e-13,
+      "min_residual_meV": 1.0390729253465301e-07,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -9.260500838715963,
+        0.5986114601892017,
+        0.5986114601892095
+      ],
+      "min_eigenvalues_meV": [
+        0.015276066529510818,
+        0.015276066529514059,
+        0.4350403022819195
+      ],
+      "FD_negative_curvature_meV": -9.26048741373759,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": 6.375642430516895e-33,
+          "min_sz": 0.9999999999999997,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 1.2890483659615016e-13,
+          "max_tangent_residual_meV": 8.410654661746263e-08,
+          "iterations": 49
+        },
+        {
+          "B_T": 4.0,
+          "Q": -1.0,
+          "min_sz": -0.9772600536694347,
+          "core_offset_nm": 0.00027381232409664016,
+          "result": "retained",
+          "E_meV": 33.273409697741755,
+          "max_tangent_residual_meV": 1.7166468952930234e-07,
+          "iterations": 61
+        }
+      ],
+      "barrier_meV": 46.95700114523592,
+      "size": 48,
+      "amplitude_meV": -0.375,
+      "newton_iterations": 3
+    },
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 86.83321994370193,
+      "min_energy_meV": 49.146741139169194,
+      "residual_meV": 1.247571776741499e-13,
+      "min_residual_meV": 8.977580122319808e-08,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -7.38453268591287,
+        0.3156469373490491,
+        0.31564693734905896
+      ],
+      "min_eigenvalues_meV": [
+        2.5009146641657692e-08,
+        2.500914783682447e-08,
+        0.3626578024503518
+      ],
+      "FD_negative_curvature_meV": -7.384523551460612,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": -1.0,
+          "min_sz": -0.9797076819841052,
+          "core_offset_nm": 0.00014744702991111166,
+          "result": "retained",
+          "E_meV": 49.14674113916908,
+          "max_tangent_residual_meV": 1.5093969921960011e-07,
+          "iterations": 66
+        },
+        {
+          "B_T": 4.0,
+          "Q": -2.9426041987001057e-33,
+          "min_sz": 0.9999999999999998,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 2.1833900254018531e-13,
+          "max_tangent_residual_meV": 5.500793960182784e-08,
+          "iterations": 51
+        }
+      ],
+      "barrier_meV": 37.68647880453274,
+      "size": 64,
+      "amplitude_meV": 0.0,
+      "newton_iterations": 3
+    },
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 84.6822160614866,
+      "min_energy_meV": 43.89599741220968,
+      "residual_meV": 1.146475621706145e-12,
+      "min_residual_meV": 9.544474299033828e-08,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -8.042604740663066,
+        0.4116624034495346,
+        0.41166240344954963
+      ],
+      "min_eigenvalues_meV": [
+        0.0053902882605233945,
+        0.005390288260530079,
+        0.3867632777595949
+      ],
+      "FD_negative_curvature_meV": -8.042594149376075,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": 0.0,
+          "min_sz": 0.9999999999999998,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 1.925402864217817e-13,
+          "max_tangent_residual_meV": 8.330259448092126e-08,
+          "iterations": 52
+        },
+        {
+          "B_T": 4.0,
+          "Q": -1.0,
+          "min_sz": -0.9789320641174952,
+          "core_offset_nm": 0.00014981806224435363,
+          "result": "retained",
+          "E_meV": 43.89599741220938,
+          "max_tangent_residual_meV": 1.2002764239429952e-07,
+          "iterations": 65
+        }
+      ],
+      "barrier_meV": 40.78621864927692,
+      "size": 64,
+      "amplitude_meV": -0.125,
+      "newton_iterations": 3
+    },
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 82.48305728100627,
+      "min_energy_meV": 38.60490509169239,
+      "residual_meV": 6.454533800528896e-13,
+      "min_residual_meV": 7.150809128913773e-08,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -8.669281458242605,
+        0.5073028174483784,
+        0.5073028174483865
+      ],
+      "min_eigenvalues_meV": [
+        0.010483988281436376,
+        0.010483988281447278,
+        0.4108958110719059
+      ],
+      "FD_negative_curvature_meV": -8.669269435459784,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": -1.0,
+          "min_sz": -0.9781161112835073,
+          "core_offset_nm": 0.0001518173433227049,
+          "result": "retained",
+          "E_meV": 38.60490509169222,
+          "max_tangent_residual_meV": 1.0056815331288823e-07,
+          "iterations": 70
+        },
+        {
+          "B_T": 4.0,
+          "Q": 7.846944529866949e-33,
+          "min_sz": 0.9999999999999998,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 2.9298406595892334e-13,
+          "max_tangent_residual_meV": 1.3443680750173397e-07,
+          "iterations": 52
+        }
+      ],
+      "barrier_meV": 43.87815218931388,
+      "size": 64,
+      "amplitude_meV": -0.25,
+      "newton_iterations": 3
+    },
+    {
+      "status": "validated_centered_index_one",
+      "energy_meV": 80.23041016472652,
+      "min_energy_meV": 33.27337669742826,
+      "residual_meV": 8.803547479048781e-13,
+      "min_residual_meV": 7.408996338903643e-08,
+      "Q": -1.0000000000000002,
+      "lowest_eigenvalues_meV": [
+        -9.260501324536788,
+        0.5986120483132339,
+        0.5986120483132354
+      ],
+      "min_eigenvalues_meV": [
+        0.015276015673198265,
+        0.015276015673202198,
+        0.4350346595664804
+      ],
+      "FD_negative_curvature_meV": -9.260487893748682,
+      "downhill": [
+        {
+          "B_T": 4.0,
+          "Q": 9.563463645775343e-33,
+          "min_sz": 0.9999999999999997,
+          "core_offset_nm": null,
+          "result": "uniform",
+          "E_meV": 2.1217022565844945e-13,
+          "max_tangent_residual_meV": 1.2075570843414727e-07,
+          "iterations": 52
+        },
+        {
+          "B_T": 4.0,
+          "Q": -1.0000000000000002,
+          "min_sz": -0.9772600926182216,
+          "core_offset_nm": 0.0001535153706517846,
+          "result": "retained",
+          "E_meV": 33.27337669742778,
+          "max_tangent_residual_meV": 1.480529935211473e-07,
+          "iterations": 63
+        }
+      ],
+      "barrier_meV": 46.95703346729826,
+      "size": 64,
+      "amplitude_meV": -0.375,
+      "newton_iterations": 3
+    }
+  ],
+  "seed_npz_sha256": "219462fa2de29ef275983c38f8d38faa176511791b3106adf2b26d6ceb4df0d4"
+}
