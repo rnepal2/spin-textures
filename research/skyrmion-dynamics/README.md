@@ -40,7 +40,7 @@ The [Meromorphy working draft](ARTICLE_DRAFT.md) ties the tests together without
 - [E3 thermal pilot](thermal_notes.md): independent noise seeds, 1/2 fs refinement, confirmed/censored loss, and uncertainty. This does not determine low-temperature lifetimes or edge escape rates.
 - [E4 spin torque](current_report.md): matched periodic and open strips, low-drive transport, and stronger finite-pulse escape validated by charge flux. The torque input is field-equivalent, not a laboratory current threshold.
 - [E6 confinement and defects](defect_gate.md): clean width controls, synthetic localized anisotropy, pinning Hessians, and matched quasistatic loss outcomes. Pinning and defect-annihilation rates are distinct.
-- [Continuum normalization](PHASE_REFERENCE.md) and [selected two-dimensional relaxed phase candidates](PHASE_RELAXATION.md): independent reference calculations; full phase boundaries and mixed/tilted cell competition remain separate work.
+- [Continuum normalization](PHASE_REFERENCE.md) [selected two-dimensional relaxed phase candidates](PHASE_RELAXATION.md), and [the first phase-boundary cut](PHASE_REPRODUCTION.md): independent calculations. Full phase maps and the unresolved mixed-DMI ordering remain open.
 
 Regenerate the compact Research screen data after a simulation update:
 
