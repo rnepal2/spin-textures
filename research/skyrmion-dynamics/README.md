@@ -30,3 +30,7 @@ The initial reproduction targets are Figs. 3, 6 and 9 of [Güngördü et al.](ht
 4. Export a versioned run manifest with engine revision, config, units, boundary, seed, convergence settings, and checksums. Keep full-precision snapshots separate from compact web assets. Retain energy components, both charge estimators, radius, center, maximum neighbor angle, and exceptional-triangle diagnostics. Refine snapshot cadence near the transition and include atomically resolved frames alongside the whole field. Label physical time, field step, and minimum-energy-path coordinate independently.
 
 Release gates are feature-branch commits. The production Pages workflow deploys from main. Merge after scientific and visual review.
+
+## Latest field result
+
+See [the E2 field-stability report](FIELD_GATE.md) for the completed Spirit Hamiltonian comparison and the zero-temperature continuation bracket at three box sizes, plus converged field-pulse tests. Treat relaxation and finite-time pulses as separate protocols. The next scientific gate is E5: compare stationary saddle energies for bulk collapse and edge escape at matched Hamiltonian and field.

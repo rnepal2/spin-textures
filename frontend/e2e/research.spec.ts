@@ -34,3 +34,12 @@ test('research sweep preserves winding with a fixed boundary and loses it at an 
     await page.evaluate(() => document.documentElement.clientWidth),
   )
 })
+
+test('shows the atomistic bracket without calling it a pulse threshold', async ({ page }) => {
+  await page.goto('/#/research')
+  const study = page.getByRole('region', { name: 'What happens as the field rises?' })
+  await expect(study.getByText('8.4375 T')).toBeVisible()
+  await expect(study.getByText('8.46875 T')).toBeVisible()
+  await expect(study.getByText(/not a measured switching field/)).toBeVisible()
+  await expect(study.getByText(/erased winding between 1.6 and 1.8 ps/)).toBeVisible()
+})

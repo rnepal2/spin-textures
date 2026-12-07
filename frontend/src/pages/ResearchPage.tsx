@@ -3,6 +3,7 @@ import { ArrowUpRight, Move3D, Waves } from 'lucide-react'
 
 import { FieldCanvas, type FieldViewMode } from '../components/FieldCanvas'
 import { referencesFor } from '../data/references'
+import fieldGate from '../data/fieldGate.json'
 import {
   deformation, protectionGrid, SAMPLE_COUNT, type GeometryExperiment,
 } from '../sim/protection'
@@ -15,7 +16,6 @@ const EXPERIMENTS = [
 ] as const
 
 const TOPICS = [
-  ['Magnetic field stability', 'Follow a relaxed skyrmion as the perpendicular field increases.'],
   ['Thermal stability', 'Measure survival over time across fields and temperatures.'],
   ['Current-driven dynamics', 'Compare motion, deformation and loss under spin torque.'],
   ['Energy landscapes', 'Resolve competing pathways for collapse and escape.'],
@@ -137,6 +137,38 @@ function ProtectionExperiment() {
 
 const SOURCES = referencesFor(['nepal2019', 'gungordu2016', 'raeliarijaona2018', 'sandhoefner2021'])
 
+function FieldStability() {
+  const [lower, upper] = fieldGate.bounds_T
+
+  return (
+    <section className="research-field-gate" aria-labelledby="field-gate-title">
+      <div className="field-gate-caption">Atomistic result · zero temperature</div>
+      <h2 id="field-gate-title">What happens as the field rises?</h2>
+      <p>
+        Follow a relaxed skyrmion through increasing perpendicular fields. In the
+        nearest-neighbor reference model, these two fields bracket different relaxation outcomes
+        on {fieldGate.sizes.map((size) => `${size}²`).join(', ')} periodic lattices.
+      </p>
+      <dl className="field-gate-bounds">
+        <div><dt>Skyrmion retained</dt><dd>{lower} T <small>Q = −1</small></dd></div>
+        <div><dt>Relaxed to uniform</dt><dd>{upper} T <small>Q = 0</small></dd></div>
+      </dl>
+      <p>
+        <strong>How the field gets there matters.</strong> An abrupt step from{' '}
+        {fieldGate.pulse.initial_T} T to {fieldGate.pulse.target_T} T erased winding between{' '}
+        {fieldGate.pulse.loss_interval_ps.join(' and ')} ps, even though a skyrmion relaxed
+        at {fieldGate.pulse.target_T} T survived. Three integration steps gave the same time bracket.
+      </p>
+      <p className="protection-note">
+        This is a numerical bracket for one model and continuation protocol, not a
+        measured switching field or a timed pulse threshold.
+        <a href="https://github.com/rnepal2/spin-textures/blob/feature/skyrmion-research/research/skyrmion-dynamics/FIELD_GATE.md"
+          target="_blank" rel="noreferrer"> Model and reproducibility <ArrowUpRight size={13} /></a>
+      </p>
+    </section>
+  )
+}
+
 export function ResearchPage() {
   return (
     <div className="research-page">
@@ -150,10 +182,11 @@ export function ResearchPage() {
         <div><h3>Energetic stability</h3><p>The energy barrier along an available path out of a metastable state.</p></div>
         <div><h3>Dynamical stability</h3><p>Survival under a given perturbation over a specified time.</p></div>
       </section>
+      <FieldStability />
       <section className="research-lower" aria-labelledby="research-program-title">
         <div>
           <h2 id="research-program-title">Planned experiments</h2>
-          <p>The first atomistic study will track bulk collapse in a periodic triangular lattice. An interior lattice-scale event can change the discrete winding when the local spin interpolation becomes ambiguous.</p>
+          <p>A lattice-scale event can change the discrete winding when the local spin interpolation becomes ambiguous. The remaining experiments ask how competing pathways, temperature, and driving change the chances of that event.</p>
           <ul className="research-topics">
             {TOPICS.map(([name, detail]) => <li key={name}><strong>{name}</strong><span>{detail}</span></li>)}
           </ul>

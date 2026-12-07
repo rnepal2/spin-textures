@@ -1,0 +1,852 @@
+{
+  "spirit": "2.2.0 (e82250d3b1441)",
+  "material": {
+    "exchange_mev": 7.1,
+    "dmi_mev": 2.272,
+    "anisotropy_mev": 0.497,
+    "moment_bohr": 3.0,
+    "spacing_nm": 0.272
+  },
+  "checks": [
+    {
+      "periodic": false,
+      "interaction": "exchange",
+      "energy_error_mev_per_spin": 1.0549733982344829e-08,
+      "max_directional_derivative_error_mev": 0.00012603958414736383
+    },
+    {
+      "periodic": false,
+      "interaction": "dmi",
+      "energy_error_mev_per_spin": 1.7768043121469374e-10,
+      "max_directional_derivative_error_mev": 6.426436711670647e-06
+    },
+    {
+      "periodic": false,
+      "interaction": "anisotropy",
+      "energy_error_mev_per_spin": -3.622712570844785e-10,
+      "max_directional_derivative_error_mev": 6.291207054198722e-05
+    },
+    {
+      "periodic": false,
+      "interaction": "zeeman",
+      "energy_error_mev_per_spin": 1.6562505864147256e-08,
+      "max_directional_derivative_error_mev": 4.0327681035540186e-05
+    },
+    {
+      "periodic": false,
+      "interaction": "all",
+      "energy_error_mev_per_spin": 1.1789961486814472e-08,
+      "max_directional_derivative_error_mev": 4.992436864403871e-05
+    },
+    {
+      "periodic": true,
+      "interaction": "exchange",
+      "energy_error_mev_per_spin": -1.7185883954035878e-08,
+      "max_directional_derivative_error_mev": 0.00018329345379974882
+    },
+    {
+      "periodic": true,
+      "interaction": "dmi",
+      "energy_error_mev_per_spin": 8.425643731214454e-09,
+      "max_directional_derivative_error_mev": 4.73871608916987e-05
+    },
+    {
+      "periodic": true,
+      "interaction": "anisotropy",
+      "energy_error_mev_per_spin": -4.2621953374085324e-09,
+      "max_directional_derivative_error_mev": 7.715926974585785e-05
+    },
+    {
+      "periodic": true,
+      "interaction": "zeeman",
+      "energy_error_mev_per_spin": -1.6380457089503075e-08,
+      "max_directional_derivative_error_mev": 1.2970649266863532e-05
+    },
+    {
+      "periodic": true,
+      "interaction": "all",
+      "energy_error_mev_per_spin": -6.696361363119361e-09,
+      "max_directional_derivative_error_mev": 0.0004265439877411126
+    }
+  ],
+  "schema_version": 1,
+  "base_commit": "9e14ccd11686c2a83f334b694be8fcaa00fc3d8d",
+  "temperature_K": 0,
+  "python": "3.12.16",
+  "grid_runs": [
+    {
+      "size": 64,
+      "seed_offset": 0.3333333333333333,
+      "status": "bracketed_relaxation_outcomes",
+      "coarse_step_T": 0.5,
+      "bracket_T": [
+        8.4375,
+        8.46875
+      ],
+      "rows": [
+        {
+          "B_T": 4,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.335506712e-07,
+          "min_mz": -0.9797076714,
+          "result": "skyrmion",
+          "iterations": 111,
+          "energy_above_uniform_meV": 49.14674114
+        },
+        {
+          "B_T": 4.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.68884536e-07,
+          "min_mz": -0.9721565804,
+          "result": "skyrmion",
+          "iterations": 66,
+          "energy_above_uniform_meV": 59.51705295
+        },
+        {
+          "B_T": 5.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.859418569e-07,
+          "min_mz": -0.9630678175,
+          "result": "skyrmion",
+          "iterations": 72,
+          "energy_above_uniform_meV": 68.09773748
+        },
+        {
+          "B_T": 5.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.218065521e-07,
+          "min_mz": -0.9521988366,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 75.29564763
+        },
+        {
+          "B_T": 6.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.405913131e-07,
+          "min_mz": -0.939186794,
+          "result": "skyrmion",
+          "iterations": 59,
+          "energy_above_uniform_meV": 81.39375082
+        },
+        {
+          "B_T": 6.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.318458117e-07,
+          "min_mz": -0.9234542649,
+          "result": "skyrmion",
+          "iterations": 62,
+          "energy_above_uniform_meV": 86.59365335
+        },
+        {
+          "B_T": 7.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.268094377e-07,
+          "min_mz": -0.9039959822,
+          "result": "skyrmion",
+          "iterations": 59,
+          "energy_above_uniform_meV": 91.04015574
+        },
+        {
+          "B_T": 7.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.258214545e-07,
+          "min_mz": -0.8787683021,
+          "result": "skyrmion",
+          "iterations": 54,
+          "energy_above_uniform_meV": 94.83431288
+        },
+        {
+          "B_T": 8.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.478174072e-07,
+          "min_mz": -0.8421256994,
+          "result": "skyrmion",
+          "iterations": 68,
+          "energy_above_uniform_meV": 98.03410641
+        },
+        {
+          "B_T": 8.5,
+          "Q": 1.373215293e-32,
+          "max_tangent_residual_meV": 1.734635776e-07,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 62,
+          "energy_above_uniform_meV": -5.820766091e-11
+        },
+        {
+          "B_T": 8.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.666047073e-07,
+          "min_mz": -0.812778992,
+          "result": "skyrmion",
+          "iterations": 65,
+          "energy_above_uniform_meV": 99.4095894
+        },
+        {
+          "B_T": 8.375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.611698643e-07,
+          "min_mz": -0.7885750226,
+          "result": "skyrmion",
+          "iterations": 59,
+          "energy_above_uniform_meV": 100.0320758
+        },
+        {
+          "B_T": 8.4375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.420590141e-07,
+          "min_mz": -0.7645110563,
+          "result": "skyrmion",
+          "iterations": 56,
+          "energy_above_uniform_meV": 100.3209521
+        },
+        {
+          "B_T": 8.46875,
+          "Q": -4.122711091e-33,
+          "max_tangent_residual_meV": 5.759250127e-08,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 59,
+          "energy_above_uniform_meV": -8.731149137e-11
+        }
+      ],
+      "stability": [
+        {
+          "field_T": 4.0,
+          "lowest_tangent_eigenvalue_meV": 1.8144148714648217e-08,
+          "numerical_curvature_meV": -3.233758939637078e-06
+        },
+        {
+          "field_T": 8.4375,
+          "lowest_tangent_eigenvalue_meV": 0.00022513373209875033,
+          "numerical_curvature_meV": 0.00024899943835205503
+        }
+      ]
+    },
+    {
+      "size": 128,
+      "seed_offset": 0.3333333333333333,
+      "status": "bracketed_relaxation_outcomes",
+      "bracket_T": [
+        8.4375,
+        8.46875
+      ],
+      "rows": [
+        {
+          "B_T": 4,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.648201097e-07,
+          "min_mz": -0.9797076721,
+          "result": "skyrmion",
+          "iterations": 106,
+          "energy_above_uniform_meV": 49.14674109
+        },
+        {
+          "B_T": 4.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.741380043e-07,
+          "min_mz": -0.9721565814,
+          "result": "skyrmion",
+          "iterations": 77,
+          "energy_above_uniform_meV": 59.51705293
+        },
+        {
+          "B_T": 5.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.278662023e-07,
+          "min_mz": -0.9630678161,
+          "result": "skyrmion",
+          "iterations": 68,
+          "energy_above_uniform_meV": 68.09773748
+        },
+        {
+          "B_T": 5.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.825800959e-07,
+          "min_mz": -0.9521988396,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 75.29564763
+        },
+        {
+          "B_T": 6.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.123137321e-07,
+          "min_mz": -0.9391867996,
+          "result": "skyrmion",
+          "iterations": 61,
+          "energy_above_uniform_meV": 81.39375082
+        },
+        {
+          "B_T": 6.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 5.254791842e-07,
+          "min_mz": -0.9234542605,
+          "result": "skyrmion",
+          "iterations": 64,
+          "energy_above_uniform_meV": 86.59365335
+        },
+        {
+          "B_T": 7.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.243430406e-07,
+          "min_mz": -0.9039959762,
+          "result": "skyrmion",
+          "iterations": 58,
+          "energy_above_uniform_meV": 91.04015574
+        },
+        {
+          "B_T": 7.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.029409847e-07,
+          "min_mz": -0.8787683066,
+          "result": "skyrmion",
+          "iterations": 56,
+          "energy_above_uniform_meV": 94.83431288
+        },
+        {
+          "B_T": 8.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.523448243e-07,
+          "min_mz": -0.8421256999,
+          "result": "skyrmion",
+          "iterations": 68,
+          "energy_above_uniform_meV": 98.03410641
+        },
+        {
+          "B_T": 8.5,
+          "Q": -2.746430585e-32,
+          "max_tangent_residual_meV": 1.664720007e-07,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 63,
+          "energy_above_uniform_meV": 0.0
+        },
+        {
+          "B_T": 8.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.87018451e-07,
+          "min_mz": -0.8127789931,
+          "result": "skyrmion",
+          "iterations": 65,
+          "energy_above_uniform_meV": 99.4095894
+        },
+        {
+          "B_T": 8.375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.798948928e-07,
+          "min_mz": -0.7885750428,
+          "result": "skyrmion",
+          "iterations": 69,
+          "energy_above_uniform_meV": 100.0320758
+        },
+        {
+          "B_T": 8.4375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.016347157e-07,
+          "min_mz": -0.7645109405,
+          "result": "skyrmion",
+          "iterations": 62,
+          "energy_above_uniform_meV": 100.3209521
+        },
+        {
+          "B_T": 8.46875,
+          "Q": 1.961736132e-33,
+          "max_tangent_residual_meV": 9.63359378e-08,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 55,
+          "energy_above_uniform_meV": -1.164153218e-10
+        }
+      ],
+      "coarse_step_T": 0.5
+    },
+    {
+      "size": 256,
+      "seed_offset": 0.3333333333333333,
+      "status": "bracketed_relaxation_outcomes",
+      "bracket_T": [
+        8.4375,
+        8.46875
+      ],
+      "rows": [
+        {
+          "B_T": 4,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.666080382e-07,
+          "min_mz": -0.9797076707,
+          "result": "skyrmion",
+          "iterations": 108,
+          "energy_above_uniform_meV": 49.14674109
+        },
+        {
+          "B_T": 4.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.59339436e-07,
+          "min_mz": -0.9721565729,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 59.51705293
+        },
+        {
+          "B_T": 5.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.304697503e-07,
+          "min_mz": -0.9630678175,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 68.09773748
+        },
+        {
+          "B_T": 5.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.157871856e-07,
+          "min_mz": -0.9521988362,
+          "result": "skyrmion",
+          "iterations": 68,
+          "energy_above_uniform_meV": 75.29564763
+        },
+        {
+          "B_T": 6.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.33493421e-07,
+          "min_mz": -0.9391867996,
+          "result": "skyrmion",
+          "iterations": 61,
+          "energy_above_uniform_meV": 81.39375082
+        },
+        {
+          "B_T": 6.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.401789038e-07,
+          "min_mz": -0.9234542623,
+          "result": "skyrmion",
+          "iterations": 66,
+          "energy_above_uniform_meV": 86.59365335
+        },
+        {
+          "B_T": 7.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.150528677e-07,
+          "min_mz": -0.903995979,
+          "result": "skyrmion",
+          "iterations": 58,
+          "energy_above_uniform_meV": 91.04015574
+        },
+        {
+          "B_T": 7.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.015760473e-07,
+          "min_mz": -0.8787683091,
+          "result": "skyrmion",
+          "iterations": 59,
+          "energy_above_uniform_meV": 94.83431288
+        },
+        {
+          "B_T": 8.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.858115409e-07,
+          "min_mz": -0.8421256966,
+          "result": "skyrmion",
+          "iterations": 68,
+          "energy_above_uniform_meV": 98.03410641
+        },
+        {
+          "B_T": 8.5,
+          "Q": 8.58259558e-34,
+          "max_tangent_residual_meV": 5.685867884e-08,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 65,
+          "energy_above_uniform_meV": 0.0
+        },
+        {
+          "B_T": 8.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.323732479e-07,
+          "min_mz": -0.8127790081,
+          "result": "skyrmion",
+          "iterations": 64,
+          "energy_above_uniform_meV": 99.4095894
+        },
+        {
+          "B_T": 8.375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 5.233675274e-07,
+          "min_mz": -0.7885750928,
+          "result": "skyrmion",
+          "iterations": 74,
+          "energy_above_uniform_meV": 100.0320758
+        },
+        {
+          "B_T": 8.4375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.991303038e-07,
+          "min_mz": -0.764511132,
+          "result": "skyrmion",
+          "iterations": 59,
+          "energy_above_uniform_meV": 100.3209521
+        },
+        {
+          "B_T": 8.46875,
+          "Q": -1.569388906e-32,
+          "max_tangent_residual_meV": 8.999211566e-08,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 58,
+          "energy_above_uniform_meV": 0.0
+        }
+      ],
+      "coarse_step_T": 0.5
+    },
+    {
+      "size": 64,
+      "seed_offset": 0.3333333333333333,
+      "status": "bracketed_relaxation_outcomes",
+      "bracket_T": [
+        8.4375,
+        8.46875
+      ],
+      "rows": [
+        {
+          "B_T": 4,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.335506712e-07,
+          "min_mz": -0.9797076714,
+          "result": "skyrmion",
+          "iterations": 111,
+          "energy_above_uniform_meV": 49.14674114
+        },
+        {
+          "B_T": 4.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.173412222e-07,
+          "min_mz": -0.9761123775,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 54.58760675
+        },
+        {
+          "B_T": 4.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.054782711e-07,
+          "min_mz": -0.9721565806,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 59.51705295
+        },
+        {
+          "B_T": 4.75,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.8970509e-07,
+          "min_mz": -0.9678174536,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 64.00209494
+        },
+        {
+          "B_T": 5.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.778028945e-07,
+          "min_mz": -0.9630678198,
+          "result": "skyrmion",
+          "iterations": 70,
+          "energy_above_uniform_meV": 68.09773748
+        },
+        {
+          "B_T": 5.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.655125313e-07,
+          "min_mz": -0.9578749253,
+          "result": "skyrmion",
+          "iterations": 58,
+          "energy_above_uniform_meV": 71.84956174
+        },
+        {
+          "B_T": 5.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.835677108e-07,
+          "min_mz": -0.9521988417,
+          "result": "skyrmion",
+          "iterations": 68,
+          "energy_above_uniform_meV": 75.29564763
+        },
+        {
+          "B_T": 5.75,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.516843366e-07,
+          "min_mz": -0.9459901483,
+          "result": "skyrmion",
+          "iterations": 64,
+          "energy_above_uniform_meV": 78.4680204
+        },
+        {
+          "B_T": 6.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.29978327e-07,
+          "min_mz": -0.9391868019,
+          "result": "skyrmion",
+          "iterations": 55,
+          "energy_above_uniform_meV": 81.39375082
+        },
+        {
+          "B_T": 6.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.078116021e-07,
+          "min_mz": -0.9317094264,
+          "result": "skyrmion",
+          "iterations": 58,
+          "energy_above_uniform_meV": 84.09579795
+        },
+        {
+          "B_T": 6.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.697901276e-07,
+          "min_mz": -0.9234542616,
+          "result": "skyrmion",
+          "iterations": 57,
+          "energy_above_uniform_meV": 86.59365335
+        },
+        {
+          "B_T": 6.75,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.444781924e-07,
+          "min_mz": -0.9142815969,
+          "result": "skyrmion",
+          "iterations": 55,
+          "energy_above_uniform_meV": 88.90382215
+        },
+        {
+          "B_T": 7.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.672592517e-07,
+          "min_mz": -0.9039959761,
+          "result": "skyrmion",
+          "iterations": 52,
+          "energy_above_uniform_meV": 91.04015574
+        },
+        {
+          "B_T": 7.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.373044194e-07,
+          "min_mz": -0.8923095744,
+          "result": "skyrmion",
+          "iterations": 59,
+          "energy_above_uniform_meV": 93.0140285
+        },
+        {
+          "B_T": 7.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.005964408e-07,
+          "min_mz": -0.878768311,
+          "result": "skyrmion",
+          "iterations": 55,
+          "energy_above_uniform_meV": 94.83431288
+        },
+        {
+          "B_T": 7.75,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.802956798e-07,
+          "min_mz": -0.862580857,
+          "result": "skyrmion",
+          "iterations": 55,
+          "energy_above_uniform_meV": 96.50701326
+        },
+        {
+          "B_T": 8.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.306335979e-07,
+          "min_mz": -0.8421257167,
+          "result": "skyrmion",
+          "iterations": 58,
+          "energy_above_uniform_meV": 98.03410641
+        },
+        {
+          "B_T": 8.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.756339168e-07,
+          "min_mz": -0.8127789928,
+          "result": "skyrmion",
+          "iterations": 65,
+          "energy_above_uniform_meV": 99.4095894
+        },
+        {
+          "B_T": 8.5,
+          "Q": -3.494342486e-32,
+          "max_tangent_residual_meV": 6.657532799e-08,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 63,
+          "energy_above_uniform_meV": -1.309672371e-10
+        },
+        {
+          "B_T": 8.375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.569736483e-07,
+          "min_mz": -0.7885751015,
+          "result": "skyrmion",
+          "iterations": 65,
+          "energy_above_uniform_meV": 100.0320758
+        },
+        {
+          "B_T": 8.4375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.71972075e-07,
+          "min_mz": -0.7645109037,
+          "result": "skyrmion",
+          "iterations": 63,
+          "energy_above_uniform_meV": 100.3209521
+        },
+        {
+          "B_T": 8.46875,
+          "Q": 6.253033922e-33,
+          "max_tangent_residual_meV": 3.484059422e-08,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 57,
+          "energy_above_uniform_meV": -1.746229827e-10
+        }
+      ],
+      "coarse_step_T": 0.25
+    },
+    {
+      "size": 64,
+      "seed_offset": 0.0,
+      "status": "bracketed_relaxation_outcomes",
+      "bracket_T": [
+        8.4375,
+        8.46875
+      ],
+      "rows": [
+        {
+          "B_T": 4,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.27168055e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 99,
+          "energy_above_uniform_meV": 49.14674118
+        },
+        {
+          "B_T": 4.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.314293599e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 59.51705271
+        },
+        {
+          "B_T": 5.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.048959464e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 70,
+          "energy_above_uniform_meV": 68.09773783
+        },
+        {
+          "B_T": 5.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 1.942435213e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 70,
+          "energy_above_uniform_meV": 75.29564893
+        },
+        {
+          "B_T": 6.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.008681497e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 60,
+          "energy_above_uniform_meV": 81.39374225
+        },
+        {
+          "B_T": 6.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.709716664e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 56,
+          "energy_above_uniform_meV": 86.59366741
+        },
+        {
+          "B_T": 7.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.175339639e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 56,
+          "energy_above_uniform_meV": 91.04018518
+        },
+        {
+          "B_T": 7.5,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.500225969e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 62,
+          "energy_above_uniform_meV": 94.83418169
+        },
+        {
+          "B_T": 8.0,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.833712578e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 67,
+          "energy_above_uniform_meV": 98.03413598
+        },
+        {
+          "B_T": 8.5,
+          "Q": -1.226085083e-33,
+          "max_tangent_residual_meV": 3.601305815e-07,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 92,
+          "energy_above_uniform_meV": -5.820766091e-11
+        },
+        {
+          "B_T": 8.25,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.44640174e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 64,
+          "energy_above_uniform_meV": 99.41031989
+        },
+        {
+          "B_T": 8.375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 3.543249414e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 76,
+          "energy_above_uniform_meV": 100.0330819
+        },
+        {
+          "B_T": 8.4375,
+          "Q": -1.0,
+          "max_tangent_residual_meV": 2.987926102e-07,
+          "min_mz": -1.0,
+          "result": "skyrmion",
+          "iterations": 64,
+          "energy_above_uniform_meV": 100.321275
+        },
+        {
+          "B_T": 8.46875,
+          "Q": -3.356407914e-33,
+          "max_tangent_residual_meV": 3.891689876e-08,
+          "min_mz": 1.0,
+          "result": "uniform",
+          "iterations": 86,
+          "energy_above_uniform_meV": -8.731149137e-11
+        }
+      ],
+      "coarse_step_T": 0.5
+    }
+  ]
+}
