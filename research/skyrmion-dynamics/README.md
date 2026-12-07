@@ -35,9 +35,12 @@ Release gates are feature-branch commits. The production Pages workflow deploys 
 
 The [Meromorphy working draft](ARTICLE_DRAFT.md) ties the tests together without publishing them. See [the E2 field-stability report](FIELD_GATE.md) for the completed Spirit Hamiltonian comparison and the zero-temperature continuation bracket at three box sizes, plus converged field-pulse tests. Treat relaxation and finite-time pulses as separate protocols. The [E5 matched-barrier study](BARRIER_GATE.md) compares interior collapse and edge escape from the same relaxed state at 4 T. [Continued saddles](SADDLE_SWEEP.md) bracket a reversal of the lower energy route in two strip widths. The [96 × 96 field replay](FIELD_FILM.md) pinpoints the modeled atomic event and distinguishes elapsed simulation time from reaction-coordinate progress.
 
+The [visual style and export guide](VISUAL_STYLE.md) keeps the Research page, dark movies and light print figures synchronized.
+
 ## First reproducible series
 
 - [E3 thermal pilot](thermal_notes.md): independent noise seeds, 1/2 fs refinement, confirmed/censored loss, and uncertainty. This does not determine low-temperature lifetimes or edge escape rates.
+- [Temperature-gradient pilot](gradient_notes.md): compare two mirrored local noise-bath profiles against uniform noise; test drift rather than infer a heat-flow threshold.
 - [E4 spin torque](current_report.md): matched periodic and open strips, low-drive transport, and stronger finite-pulse escape validated by charge flux. The torque input is field-equivalent, not a laboratory current threshold.
 - [E6 confinement and defects](defect_gate.md): clean width controls, synthetic localized anisotropy, pinning Hessians, and matched quasistatic loss outcomes. Pinning and defect-annihilation rates are distinct.
 - [Continuum normalization](PHASE_REFERENCE.md) [selected two-dimensional relaxed phase candidates](PHASE_RELAXATION.md), and [the first phase-boundary cut](PHASE_REPRODUCTION.md): independent calculations. Full phase maps and the unresolved mixed-DMI ordering remain open.

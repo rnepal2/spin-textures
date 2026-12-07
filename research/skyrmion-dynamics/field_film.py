@@ -91,35 +91,38 @@ def capture(out, n=96, window_only=False):
     print(json.dumps(report, indent=2), flush=True)
 
 
-def render(out):
-    from PIL import Image, ImageDraw, ImageFont
+def render(out, source=None, theme="dark"):
+    from PIL import Image, ImageColor, ImageDraw, ImageFont
+    from research_palette import palette
 
-    z = np.load(out/"field_film_states.npz")
-    states, times, charge = (z[k] for k in ("state", "time_ps", "Q"))
-    report = json.loads((out/"field_film_diagnostics.json").read_text())
+    source = out if source is None else source
+    with np.load(source/"field_film_states.npz") as z:
+        states, times, charge = (z[k] for k in ("state", "time_ps", "Q"))
+    report = json.loads((source/"field_film_diagnostics.json").read_text())
     event, = report["timestep_runs"]["0.0005"]["events"]
     t_before,t_after = event["sample_bracket_ps"]
     tris = np.array(event["triangle_ji"])
     n = report["size"]
     W, H = 3840, 2160
-    paper, panel, ink, muted, accent = "#f6f4ee", "#e7eeeb", "#142e3a", "#4b686c", "#b14b25"
+    colors = palette(theme)
+    paper, panel, ink, muted, accent = (colors[k] for k in ("bg", "panel", "ink", "muted", "collapse"))
     fonts = Path("/usr/share/fonts/truetype/dejavu")
     def font(size, bold=False):
         return ImageFont.truetype(str(fonts/("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")), size)
-    lead, summary, readout, label = font(136,True), font(45), font(70,True), font(46,True)
+    lead, summary, readout, label = font(114,True), font(45), font(74,True), font(46,True)
     medium, small, micro = font(40), font(34), font(30)
     b = Image.new("RGB",(W,H),paper)
     d = ImageDraw.Draw(b)
     def put(draw, xy, words, f=small, fill=ink, anchor=None):
         draw.text(xy,words,font=f,fill=fill,anchor=anchor)
-    put(d,(158,90),"SKYRMION DYNAMICS     /     FIELD-PULSE SIMULATION", label,muted)
-    put(d,(150,151),"How a field pulse unwinds a skyrmion",lead)
+    put(d,(158,90),"MAGNETIC FIELD  /  ATOMISTIC SIMULATION", label,muted)
+    put(d,(150,151),"Field-driven collapse",lead)
     put(d,(160,318),f"{n} × {n} triangular lattice   •   periodic boundaries   •   0 K   •   Spirit atomistic simulation",summary,muted)
     for geometry, title in [((150,525,2330,1733),"Spin texture"),((2450,525,3690,1733),"Atomic-scale view")]:
         d.rounded_rectangle(geometry,radius=26,fill=panel)
         put(d,(geometry[0]+45,geometry[1]+38),title,label)
-    d.line((160,1828,3685,1828),fill="#c5d0cc",width=3)
-    d.line((315,2013,3475,2013),fill="#a6b7b3",width=5)
+    d.line((160,1828,3685,1828),fill=colors["grid"],width=3)
+    d.line((315,2013,3475,2013),fill=colors["axis"],width=5)
     for t in (0.,.5,1.,1.5,2.,2.25):
         pix = 315 + t/2.25*3160
         d.line((pix,1996,pix,2030),fill=muted,width=4)
@@ -133,8 +136,11 @@ def render(out):
     j,i=np.indices((n,n),dtype=float)
     x=(i-cx+(j-cy)/2)*MAT.spacing_nm
     y=(j-cy)*MAT.spacing_nm*np.sqrt(3)/2
-    rgb_mz=np.array([[72,34,106],[162,156,185],[206,220,215]],dtype=float)
+    rgb_mz=np.array([ImageColor.getrgb(colors[key]) for key in ("spin_down","spin_zero","spin_up")],dtype=float)
     lut=np.concatenate([np.linspace(rgb_mz[0],rgb_mz[1],128,endpoint=False),np.linspace(rgb_mz[1],rgb_mz[2],128)]).astype(int)
+    srgb = lut/255
+    linear = np.where(srgb <= .04045, srgb/12.92, ((srgb+.055)/1.055)**2.4)
+    arrow_ink = np.where(linear @ [.2126,.7152,.0722] > .18, "#111820", "#FFFFFF")
     lut=[tuple(row) for row in lut]
     cams=[((1230,1160),195,(-5.0,5.0,-2.35,2.35),24),
           ((3070,1160),545,(-1.02,1.02,-.86,.86),45)]
@@ -161,7 +167,8 @@ def render(out):
                     half=(r*.84)
                     ex,ey=sx+half*mx,sy-half*my
                     bx,by=sx-half*mx,sy+half*my
-                    cl="#f9f5ee" if mz<-.12 else "#655476"
+                    # Select a legible foreground across red, neutral and blue sites.
+                    cl = arrow_ink[entry]
                     c.line((bx,by,ex,ey),fill=cl,width=3 if m==0 else 6)
                     vx,vy=mx/mag,-my/mag
                     le=(4 if m==0 else 8)
@@ -175,10 +182,12 @@ def render(out):
             put(c,(sx,sy+16),"1 nm" if m==0 else "0.5 nm",micro)
         if t >= t_before-.12:
             put(c,(3600,1650),"Charge-changing triangle",small,accent,"rs")
-        for k in range(150):
-            c.line((1220+k*5,1650,1220+k*5,1680),fill=lut[round(k/149*255)],width=5)
-        put(c,(1180,1644),"−1",micro,ink,"rt")
-        put(c,(2000,1644),"+1   out-of-plane spin",micro,ink,"lt")
+        for step in range(150):
+            c.line((1350+step*5,1650,1350+step*5,1680),fill=lut[round(step/149*255)],width=5)
+        put(c,(1305,1644),"−1",micro,ink,"rt")
+        put(c,(1725,1692),"0",micro,ink,"mt")
+        put(c,(2130,1644),"+1",micro,ink,"lt")
+        put(c,(1325,1692),"Out-of-plane spin",micro,ink,"rt")
         pix=315+t/2.25*3160
         c.ellipse((pix-15,1998,pix+15,2028),fill=accent if q>-.5 else ink)
         return image
@@ -209,12 +218,16 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
     cli.add_argument("--size",type=int,default=96)
+    cli.add_argument("--theme",choices=("dark","light"),default="dark")
+    cli.add_argument("--source",type=Path,help="Read saved states from this folder in --render-only mode.")
     cli.add_argument("--no-render",action="store_true")
     cli.add_argument("--render-only",action="store_true")
     cli.add_argument("--window-only",action="store_true",help="Only integrate the rendered interval; do not audit recovery.")
     flags = cli.parse_args()
+    if flags.source is not None and not flags.render_only:
+        cli.error("--source requires --render-only to preserve recorded data")
     flags.out.mkdir(exist_ok=True, parents=True)
     if not flags.render_only:
         capture(flags.out, flags.size, flags.window_only)
     if not flags.no_render:
-        render(flags.out)
+        render(flags.out, flags.source, flags.theme)

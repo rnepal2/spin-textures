@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { Spin, SpinGrid, TopologyMetrics } from '../types'
 import { useCanvasSize } from '../hooks/useCanvasSize'
 import { clamp } from '../sim/vector'
+import researchTheme from '../data/researchTheme.json'
 
 export type FieldViewMode = 'spin' | 'magnetization' | 'density'
 export type CameraPreset = 'oblique' | 'top'
@@ -14,6 +15,7 @@ type FieldCanvasProps = {
   metrics?: TopologyMetrics
   densityScale?: number
   fitTopView?: boolean
+  researchPalette?: boolean
   arrows?: boolean
   compact?: boolean
   mode?: FieldViewMode
@@ -40,12 +42,23 @@ type ViewerState = {
 
 const PLANE_SIZE = 4.8
 const BASE_NORMAL = new THREE.Vector3(0, 1, 0)
-const COLOR_NEGATIVE_Z = new THREE.Color('#ff315d')
-const COLOR_EQUATOR = new THREE.Color('#f4f1ea')
-const COLOR_POSITIVE_Z = new THREE.Color('#2478ff')
-const COLOR_DENSITY_NEGATIVE = new THREE.Color('#1a93cc')
-const COLOR_DENSITY_ZERO = new THREE.Color('#11151b')
-const COLOR_DENSITY_POSITIVE = new THREE.Color('#e34a68')
+const legacyColors = {
+  spinDown: new THREE.Color('#ff315d'),
+  spinZero: new THREE.Color('#f4f1ea'),
+  spinUp: new THREE.Color('#2478ff'),
+  densityNegative: new THREE.Color('#1a93cc'),
+  densityZero: new THREE.Color('#11151b'),
+  densityPositive: new THREE.Color('#e34a68'),
+}
+type FieldColors = typeof legacyColors
+const researchColors: FieldColors = {
+  spinDown: new THREE.Color(researchTheme.dark.spin_down),
+  spinZero: new THREE.Color(researchTheme.dark.spin_zero),
+  spinUp: new THREE.Color(researchTheme.dark.spin_up),
+  densityNegative: new THREE.Color(researchTheme.dark.density_negative),
+  densityZero: new THREE.Color(researchTheme.dark.bg),
+  densityPositive: new THREE.Color(researchTheme.dark.density_positive),
+}
 
 function createArrowMatcap() {
   const size = 64
@@ -80,18 +93,18 @@ function createArrowMatcap() {
 
 const ARROW_MATCAP = createArrowMatcap()
 
-function spinColor(spin: Spin) {
+function spinColor(spin: Spin, colors: FieldColors) {
   const value = clamp((spin.nz + 1) / 2, 0, 1)
-  if (value < 0.5) return COLOR_NEGATIVE_Z.clone().lerp(COLOR_EQUATOR, value * 2)
-  return COLOR_EQUATOR.clone().lerp(COLOR_POSITIVE_Z, (value - 0.5) * 2)
+  if (value < 0.5) return colors.spinDown.clone().lerp(colors.spinZero, value * 2)
+  return colors.spinZero.clone().lerp(colors.spinUp, (value - 0.5) * 2)
 }
 
-function densityColor(value: number, maxAbs: number) {
+function densityColor(value: number, maxAbs: number, colors: FieldColors) {
   const normalized = clamp(value / Math.max(maxAbs, 1e-9), -1, 1)
   if (normalized < 0) {
-    return COLOR_DENSITY_ZERO.clone().lerp(COLOR_DENSITY_NEGATIVE, Math.pow(-normalized, 0.72))
+    return colors.densityZero.clone().lerp(colors.densityNegative, Math.pow(-normalized, 0.72))
   }
-  return COLOR_DENSITY_ZERO.clone().lerp(COLOR_DENSITY_POSITIVE, Math.pow(normalized, 0.72))
+  return colors.densityZero.clone().lerp(colors.densityPositive, Math.pow(normalized, 0.72))
 }
 
 function disposeMaterial(material: THREE.Material | THREE.Material[]) {
@@ -114,6 +127,7 @@ function colorTexture(
   metrics: TopologyMetrics | undefined,
   mode: FieldViewMode,
   densityScale: number | undefined,
+  colors: FieldColors,
 ) {
   const data = new Uint8Array(grid.size * grid.size * 4)
   const maxAbs = densityScale ?? (metrics
@@ -127,11 +141,13 @@ function colorTexture(
     const textureIndex = (grid.size - 1 - j) * grid.size + i
     let color: THREE.Color
     if (mode === 'density' && metrics) {
-      color = densityColor(metrics.density[index] ?? 0, maxAbs)
+      color = densityColor(metrics.density[index] ?? 0, maxAbs, colors)
     } else {
-      color = spinColor(spin)
-      if (mode === 'spin') color.lerp(COLOR_EQUATOR, 0.5)
+      color = spinColor(spin, colors)
+      if (mode === 'spin') color.lerp(colors.spinZero, 0.5)
     }
+    // DataTexture is sRGB-coded; research colors were interpolated in linear RGB.
+    if (colors === researchColors) color.convertLinearToSRGB()
     data[textureIndex * 4] = Math.round(color.r * 255)
     data[textureIndex * 4 + 1] = Math.round(color.g * 255)
     data[textureIndex * 4 + 2] = Math.round(color.b * 255)
@@ -146,7 +162,7 @@ function colorTexture(
   return texture
 }
 
-function buildArrows(state: ViewerState, grid: SpinGrid, compact: boolean, visible: boolean) {
+function buildArrows(state: ViewerState, grid: SpinGrid, compact: boolean, visible: boolean, colors: FieldColors) {
   clearArrowGroup(state.arrowGroup)
   if (!visible) return
 
@@ -206,7 +222,7 @@ function buildArrows(state: ViewerState, grid: SpinGrid, compact: boolean, visib
     dummy.updateMatrix()
     heads.setMatrixAt(index, dummy.matrix)
 
-    const color = spinColor(spin)
+    const color = spinColor(spin, colors)
     shafts.setColorAt(index, color)
     heads.setColorAt(index, color.clone().offsetHSL(0, 0.02, 0.08))
   })
@@ -240,6 +256,7 @@ export function FieldCanvas({
   metrics,
   densityScale,
   fitTopView = false,
+  researchPalette = false,
   arrows = true,
   compact = false,
   mode = 'spin',
@@ -249,6 +266,7 @@ export function FieldCanvas({
   selectedProbe,
   onProbe,
 }: FieldCanvasProps) {
+  const colors = researchPalette ? researchColors : legacyColors
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const viewerRef = useRef<ViewerState | null>(null)
   const gridRef = useRef(grid)
@@ -436,16 +454,19 @@ export function FieldCanvas({
     const state = viewerRef.current
     if (!state) return
     state.texture?.dispose()
-    state.texture = colorTexture(grid, metrics, mode, densityScale)
+    state.texture = colorTexture(grid, metrics, mode, densityScale, colors)
+    const background = researchPalette ? researchTheme.dark.bg : '#0d0e10'
+    state.scene.background = new THREE.Color(background)
+    state.renderer.setClearColor(background, 1)
     state.plane.material.map = state.texture
     state.plane.material.emissiveMap = mode === 'density' ? state.texture : null
     state.plane.material.emissive.set(mode === 'density' ? '#3a3a3a' : '#000000')
     state.plane.material.emissiveIntensity = mode === 'density' ? 0.46 : 0
     state.plane.material.needsUpdate = true
     state.gridHelper.visible = mode !== 'density'
-    buildArrows(state, grid, compact, arrows && mode !== 'density')
+    buildArrows(state, grid, compact, arrows && mode !== 'density', colors)
     state.render()
-  }, [arrows, compact, densityScale, grid, metrics, mode])
+  }, [arrows, colors, compact, densityScale, grid, metrics, mode, researchPalette])
 
   useEffect(() => {
     const state = viewerRef.current

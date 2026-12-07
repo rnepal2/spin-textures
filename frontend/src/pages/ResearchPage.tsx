@@ -1,9 +1,13 @@
-import { useMemo, useState } from 'react'
+import { type CSSProperties, useMemo, useState } from 'react'
 import { ArrowUpRight, Move3D, Waves } from 'lucide-react'
 
 import { FieldCanvas, type FieldViewMode } from '../components/FieldCanvas'
+import { ResearchGradient } from '../components/ResearchGradient'
 import { ResearchInterventions } from '../components/ResearchInterventions'
 import { referencesFor } from '../data/references'
+import researchTheme from '../data/researchTheme.json'
+import fieldBefore from '../data/research-assets/field-before.webp'
+import fieldAfter from '../data/research-assets/field-after.webp'
 import fieldGate from '../data/fieldGate.json'
 import barrierGate from '../data/barrierGate.json'
 import saddleSweep from '../data/saddleSweep.json'
@@ -12,6 +16,9 @@ import {
 } from '../sim/protection'
 import { computeTopology } from '../sim/topology'
 import './ResearchPage.css'
+
+const paletteVariables = Object.fromEntries(Object.entries(researchTheme.dark)
+  .map(([name, color]) => [`--research-${name.replaceAll('_', '-')}`, color])) as CSSProperties
 
 const EXPERIMENTS = [
   { id: 'deform', name: 'Smooth deformation', boundary: 'Fixed boundary', control: 'Stretch factor' },
@@ -93,11 +100,15 @@ function ProtectionExperiment() {
                 onClick={() => setView('density')}><Waves size={17} /></button>
             </div>
           </div>
-          <FieldCanvas grid={grid} metrics={metrics} mode={view} densityScale={densityScale} fitTopView
+          <FieldCanvas grid={grid} metrics={metrics} mode={view} densityScale={densityScale} fitTopView researchPalette
             cameraPreset={view === 'density' ? 'top' : 'oblique'} />
           <div className="protection-legend">
             <span>{view === 'spin' ? 'Out-of-plane spin' : 'Topological charge density'}</span>
-            <span>{view === 'spin' ? '−1 red · +1 blue' : `−${densityScale.toFixed(1)} blue · +${densityScale.toFixed(1)} pink`}</span>
+            <span className={`research-color-key ${view === 'density' ? 'is-density' : ''}`}>
+              <span>−{view === 'spin' ? '1' : densityScale.toFixed(1)}</span>
+              <i aria-hidden="true" />
+              <span>+{view === 'spin' ? '1' : densityScale.toFixed(1)}</span>
+            </span>
           </div>
         </div>
         <div className="protection-inspector">
@@ -164,6 +175,19 @@ function FieldStability() {
         <a className="research-pilot-methods" href="https://github.com/rnepal2/spin-textures/blob/feature/skyrmion-research/research/skyrmion-dynamics/FIELD_FILM.md"
           target="_blank" rel="noreferrer"> Time-resolved movie methods <ArrowUpRight size={13}/></a>
       </p>
+      <figure className="research-frame-pair">
+        <div>
+          <a href={fieldBefore} target="_blank" rel="noreferrer" aria-label="Enlarge the frame before winding changes">
+            <img src={fieldBefore} width="1040" height="585" loading="lazy"
+              alt="At 1.670 picoseconds, Q is minus one. The inset outlines the triangle where winding changes." />
+          </a>
+          <a href={fieldAfter} target="_blank" rel="noreferrer" aria-label="Enlarge the frame after winding changes">
+            <img src={fieldAfter} width="1040" height="585" loading="lazy"
+              alt="At 1.675 picoseconds, Q is zero. The inset shows the same three spins after the event." />
+          </a>
+        </div>
+        <figcaption>Two saved frames, 5 fs apart. The inset follows the same atomic triangle in both.</figcaption>
+      </figure>
       <p className="protection-note">
         This is a numerical bracket for one model and continuation protocol, not a
         measured switching field or a timed pulse threshold.
@@ -265,8 +289,9 @@ function FieldBarrierCrossover() {
 
 export function ResearchPage() {
   return (
-    <div className="research-page">
+    <div className="research-page" style={paletteVariables}>
       <header className="research-heading">
+        <div className="field-gate-caption">Spin Textures · Research atlas</div>
         <h1>Stability and Dynamics of Magnetic Skyrmions</h1>
         <p>How spin textures keep their winding, how they disappear, and what determines how long they survive.</p>
       </header>
@@ -280,6 +305,7 @@ export function ResearchPage() {
       <BarrierStudy />
       <FieldBarrierCrossover />
       <ResearchInterventions />
+      <ResearchGradient />
       <section className="research-lower" aria-labelledby="research-program-title">
         <div>
           <h2 id="research-program-title">What remains to test</h2>

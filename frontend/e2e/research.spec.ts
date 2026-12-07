@@ -79,3 +79,31 @@ test('switches between bounded heat, torque, defect, and equilibrium results', a
     await page.evaluate(() => document.documentElement.clientWidth),
   )
 })
+
+test('shares semantic colors, readable field frames, and the measured torque direction', async ({ page }) => {
+  await page.goto('/#/research')
+  const view = page.locator('.research-page')
+  const down = await view.evaluate((e) => getComputedStyle(e).getPropertyValue('--research-spin-down').trim())
+  expect(down).toBe('#F08A84')
+  await expect(view.locator('.research-color-key')).toHaveText('−1+1')
+  await page.getByRole('button', { name: 'Charge density' }).click()
+  await expect(view.locator('.research-color-key')).toHaveClass(/is-density/)
+  const frame = view.getByRole('img', { name: /1\.670 picoseconds/ })
+  await frame.scrollIntoViewIfNeeded()
+  await expect.poll(() => frame.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBe(1040)
+  const results = page.getByRole('region', { name: 'What makes a skyrmion survive?' })
+  await results.getByRole('button', { name: 'Spin torque' }).click()
+  await expect(results.getByRole('img', { name: /Equal-scale trajectory plot/ })).toBeVisible()
+  await expect(results.getByText(/82\.2° from the strip axis/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+})
+
+test('distinguishes gradient drift from uniform heating', async ({ page }) => {
+  await page.goto('/#/research')
+  const panel = page.getByRole('region', { name: 'A temperature gradient can move the swirl' })
+  await expect(panel.getByText(/1\.07 nm toward the hotter side/)).toBeVisible()
+  await expect(panel.getByRole('img', { name: /Reversing the thermal gradient/ })).toBeVisible()
+  await expect(panel.getByText(/not calibrated heat transport/)).toBeVisible()
+})
