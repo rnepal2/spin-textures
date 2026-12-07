@@ -37,8 +37,8 @@ void write_vec(std::ostream& out,V v) {
     out.write(reinterpret_cast<const char*>(&v.z),sizeof(double));
 }
 int main(int argc, char** argv) try {
-    if(argc!=18) throw std::runtime_error(
-        "nx ny periodic_y B_T T_K dt_ps steps sample seed noise_substeps J D K alpha initial.bin output.bin mode");
+    if(argc!=18 && argc!=21) throw std::runtime_error(
+        "nx ny periodic_y B_T T_K dt_ps steps sample seed noise_substeps J D K alpha initial.bin output.bin mode [pulse_steps pulse_B_T damping_like_B_T]");
     int nx=std::stoi(argv[1]), ny=std::stoi(argv[2]), py=std::stoi(argv[3]), n=nx*ny;
     double B=std::stod(argv[4]), T=std::stod(argv[5]), dt=std::stod(argv[6]);
     int steps=std::stoi(argv[7]), sample=std::stoi(argv[8]);
@@ -46,6 +46,12 @@ int main(int argc, char** argv) try {
     int sub=std::stoi(argv[10]);
     double J=std::stod(argv[11]), D=std::stod(argv[12]), K=std::stod(argv[13]), alpha=std::stod(argv[14]);
     std::string mode=argv[17];
+    int pulse_steps=argc==21 ? std::stoi(argv[18]) : 0;
+    double peak=argc==21 ? std::stod(argv[19]) : B;
+    double dl=argc==21 ? std::stod(argv[20]) : 0.;
+    if(pulse_steps<0||pulse_steps>steps||!std::isfinite(peak)||!std::isfinite(dl)||
+       (argc==21 && mode!="spins")) throw std::runtime_error("invalid pulse");
+    double applied=B, drive=0.;
     if(nx<1||ny<1||T<0||dt<=0||steps<0||sample<1||steps%sample||sub<1||alpha<0||
        (mode!="spins"&&mode!="single_z"&&mode!="field")||(mode=="single_z"&&n!=1))
         throw std::runtime_error("invalid parameters");
@@ -67,7 +73,7 @@ int main(int argc, char** argv) try {
         bonds.push_back({y*nx+x,(j%ny)*nx+i,d[k]});
     }
     auto field=[&](const auto& m){
-        for(int i=0;i<n;i++) b[i]={0,0,mu_mev_t*B+2*K*m[i].z};
+        for(int i=0;i<n;i++) b[i]={0,0,mu_mev_t*applied+2*K*m[i].z};
         for(auto bond:bonds){
             auto [i,j,dvec]=bond;
             b[i]=b[i]+m[j]*J-dvec.cross(m[j]);
@@ -77,7 +83,10 @@ int main(int argc, char** argv) try {
     };
     auto vel=[&](V m,V h){
         V torque=m.cross(h);
-        return (torque+m.cross(torque)*alpha)*(-gamma_ps_t/(1+alpha*alpha));
+        if(!drive) return (torque+m.cross(torque)*alpha)*(-gamma_ps_t/(1+alpha*alpha));
+        // Same polarization (+y) and Gilbert inversion as current_gate.Driver.
+        V f=m.cross(V{0,1,0}.cross(m))*drive-torque;
+        return (f+m.cross(f)*alpha)*(gamma_ps_t/(1+alpha*alpha));
     };
     if(mode=="field") {
         field(s);
@@ -95,6 +104,8 @@ int main(int argc, char** argv) try {
     };
     save();
     for(int k=1;k<=steps;k++){
+        applied=k<=pulse_steps ? peak : B;
+        drive=k<=pulse_steps ? dl : 0.;
         if(sigma){
             std::fill(w.begin(),w.end(),V{});
             for(int j=0;j<sub;j++) for(auto& v:w)
