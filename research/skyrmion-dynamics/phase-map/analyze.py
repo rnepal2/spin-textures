@@ -48,7 +48,11 @@ def load():
             rows[key]['profile_only'] &= r['profile_only']
             rows[key]['one']+=r['one']
             rows[key]['two']+=r['two']
-    for f in sorted((HERE/'continuation').glob('*.jsonl')):
+    # Archived source records make the reviewed points repeatable without
+    # repeating every long continuation. Local checks replace the same files.
+    checkpoints={f.name:f for f in (HERE/'results/continuation').glob('*.jsonl')}
+    checkpoints.update({f.name:f for f in (HERE/'continuation').glob('*.jsonl')})
+    for f in sorted(checkpoints.values()):
         for line in f.read_text().splitlines():
             v=json.loads(line); key=(v['a'],v['h'])
             if key in rows: rows[key]['two'].append(v)

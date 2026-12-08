@@ -73,6 +73,7 @@ export function ResearchSynthesis() {
         <details>
           <summary>Published diagrams and reproduction scope</summary>
           <p><a href="https://arxiv.org/pdf/1510.04262#page=5">Pure Rashba (Fig. 3)</a> · <a href="https://arxiv.org/pdf/1510.04262#page=6">Mixed DMI (Fig. 6)</a> · <a href="https://arxiv.org/pdf/1510.04262#page=6">Tilted DMI (Fig. 9)</a></p>
+          <p>On the <i>a</i> = 1.50 cut, the lowest checked candidate changes from spiral to square, then triangular. The square-to-triangular crossing is bracketed by <i>h</i> = 1.575 and 1.600. These brackets are local, not a fitted phase line.</p>
           <p>The numerical map above covers only pure Rashba. For the 5:1 Rashba–Dresselhaus case, one tested point still disagrees with the published square ordering. The tilted case reproduces a triangular candidate at the published example in Fig. 10, not a reproduced boundary.</p>
           <p><a href="https://github.com/rnepal2/spin-textures/tree/feature/skyrmion-research/research/skyrmion-dynamics">Open the model, validation and simulation data</a></p>
         </details>

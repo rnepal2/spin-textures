@@ -26,8 +26,10 @@ python scan.py --points boundary-1.json
 python scan.py --fine --points fine-square-transition.json
 python scan.py --points boundary-2.json
 python profiles.py
-# Optional: python continuation.py to expand the checked scans.
+# Archived continuation records are included; replay with python continuation.py.
+python crosscheck.py
 python analyze.py
+python verify_refinements.py
 python plot.py
 python asymmetric.py
 ```
@@ -48,3 +50,16 @@ The spiral-to-triangular energy ordering reverses at \(a=0\) between \(h=0.230\)
 At \((a,h)=(0.60,1.30)\) in the separate 5:1 mixed tensor, a three-wave distorted crystal from both nominal square and nominal triangular starts converged around \(f=-0.732543\). Its fundamental reciprocal directions do not have square symmetry. The former square-like comparator was around \(-0.731468\); one new square-start replay did not clear the current residual checks. This covers independent initializations, not all distorted packing or finite-size alternatives. No claim about a general disagreement or a mixed phase boundary follows.
 
 For the tilted model's Fig. 10 example at \((1.3,1.5)\), independent one- and two-charge-cell starts converge to the same triangular packing energy (about \(-0.460391529\)), below the tested distorted two-wave candidate (\(-0.458929634\)) and the uniform and qualified 1-D candidates. This corroborates the example, not Fig. 9's full boundary.
+
+## Higher-resolution packing checks
+
+Following both candidates on nearby parameter cuts resolved two additional **square-to-triangular candidate energy crossings**, in dimensionless units:
+
+| Anisotropy \(a\) | Below: square lower at \(h\) | Above: triangular lower at \(h\) |
+| ---: | ---: | ---: |
+| 1.42 | 1.230 | 1.240 |
+| 1.50 | 1.575 | 1.600 |
+
+Both states clear the residual, grid and independent quadrature checks at all four endpoints. The square-minus-triangular energy differences are respectively −6.62 × 10⁻⁶ and +2.05 × 10⁻⁵ at \(a=1.42\), and −2.10 × 10⁻⁵ and +1.35 × 10⁻⁵ at \(a=1.50\), in the model's nondimensional energy density. For these eight states, the energy shifts by less than 1.6 × 10⁻¹⁰ from 41 to 51 Fourier nodes per reference axis. Residuals of the triangular fits at \(a=1.50\) are closer to the acceptance cutoff than those at \(a=1.42\). At \(a=1.50\) the checked sequence with increasing field is spiral, square, then triangular. This is candidate ordering over local cuts, not a continuous line or proof against an untested competing state.
+
+Several higher-field fits fail the tangent or grid checks and remain unresolved. In the tilted model the Fig. 10 example remains triangular; two additional tilted points lack a qualified 2-D result and do not resolve a crossing. The mixed Fig. 8 discrepancy also remains unresolved. No complete new mixed or tilted phase diagram is claimed.

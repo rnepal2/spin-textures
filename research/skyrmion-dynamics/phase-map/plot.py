@@ -21,9 +21,10 @@ for i,mode in enumerate(('light','dark')):
     fig,ax=plt.subplots(figsize=(183/25.4,118/25.4),facecolor=bg)
     ax.set_facecolor(bg)
     # Sufficient analytic uniform regions, not fitted boundaries.
-    xx=np.linspace(-1.58,2.6,850)
-    floor=np.where(xx>=2, -.075, np.maximum(2,2*xx+1))
-    ax.fill_between(xx, floor, 4.55, where=(floor<=4.55),color=colors[i][3],alpha=.095,linewidth=0)
+    top=4.55
+    ax.fill([-1.58,-1.58,.5,(top-1)/2],[top,2,2,top],
+            color=colors[i][3],alpha=.095,linewidth=0)
+    ax.axvspan(2,2.6,color=colors[i][3],alpha=.095,linewidth=0)
     ax.grid(axis='y',color=grid,lw=.6,zorder=0)
     for j,(family,label,m) in enumerate(zip(families,labels,markers)):
         p=[(s['a'],s['h']) for s in D['points'] if s['family']==family]
