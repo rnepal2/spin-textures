@@ -1,0 +1,7 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "upstream_source": "ee2cce26a1e54852da9da67b4c20f72d155cbe88"
+}

@@ -1,0 +1,73 @@
+{
+  "primary_metadata_and_paired_contrasts": {
+    "central_slope_K_nm": 2.222793338522325,
+    "horizon_ps": 40.0,
+    "extent_72_minus_36_same_bath": [
+      [
+        0.0365880625,
+        -0.06962440873023235,
+        0.14280053373023235
+      ],
+      [
+        -0.00504799999999999,
+        -0.09593044710365667,
+        0.0858344471036567
+      ]
+    ],
+    "profile_72_versus_36_on_72": [
+      [
+        0.26686281250000005,
+        0.19575511095972647,
+        0.3379705140402736
+      ],
+      [
+        0.5059075,
+        0.4698648588136059,
+        0.5419501411863941
+      ]
+    ],
+    "dt_change_36_max_abs_bath_endpoint_nm": 0.01092000000000004,
+    "cohort_schema": "Per component [mean, 95% pointwise Student-t lower, upper]; x then y. Reuse same uniform path within size/dt; same seed blocks across size does not imply sitewise matched noise.",
+    "based_on": [
+      "36.json",
+      "72.json"
+    ]
+  },
+  "core_audit": {
+    "seeds": [
+      246801,
+      246802,
+      246803,
+      246804,
+      246805
+    ],
+    "exact_primary_replay_max_abs_coordinate_rounding_nm": 4.997385852911762e-07,
+    "interpretation_scope": "Positions recalculated from negative m_z only, fixed deterministic replay of five seeds from primary cohort; not independent physical simulations. Intervals pointwise."
+  },
+  "endpoint_40_ps": {
+    "whole_box": [
+      [
+        0.2519320195905301,
+        0.05048081147164157,
+        0.4533832277094186
+      ],
+      [
+        0.5128666305595087,
+        0.4148693105382834,
+        0.6108639505807338
+      ]
+    ],
+    "negative_core": [
+      [
+        0.13353761913762727,
+        -0.05987290934736206,
+        0.3269481476226166
+      ],
+      [
+        0.2843358014542566,
+        0.19583831246554706,
+        0.3728332904429661
+      ]
+    ]
+  }
+}
