@@ -3,6 +3,7 @@ import { ArrowUpRight, Move3D, Waves } from 'lucide-react'
 
 import { FieldCanvas, type FieldViewMode } from '../components/FieldCanvas'
 import { ResearchGradient } from '../components/ResearchGradient'
+import { ResearchSynthesis } from '../components/ResearchSynthesis'
 import { ResearchInterventions } from '../components/ResearchInterventions'
 import { referencesFor } from '../data/references'
 import researchTheme from '../data/researchTheme.json'
@@ -301,11 +302,17 @@ export function ResearchPage() {
         <div><h3>Energetic stability</h3><p>The energy barrier along an available path out of a metastable state.</p></div>
         <div><h3>Dynamical stability</h3><p>Survival under a given perturbation over a specified time.</p></div>
       </section>
-      <FieldStability />
-      <BarrierStudy />
-      <FieldBarrierCrossover />
-      <ResearchInterventions />
-      <ResearchGradient />
+      <ResearchSynthesis />
+      <details className="research-detailed-results">
+        <summary>Detailed models, convergence checks and additional experiments</summary>
+        <div className="research-detailed-stack">
+          <FieldStability />
+          <BarrierStudy />
+          <FieldBarrierCrossover />
+          <ResearchInterventions />
+          <ResearchGradient />
+        </div>
+      </details>
       <section className="research-lower" aria-labelledby="research-program-title">
         <div>
           <h2 id="research-program-title">What remains to test</h2>

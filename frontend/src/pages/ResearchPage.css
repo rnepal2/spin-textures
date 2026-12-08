@@ -436,3 +436,20 @@
 .research-gradient-key .gradient-plus { color: var(--research-collapse); }
 .research-gradient-key .gradient-minus { color: var(--research-spin-up); border-top-style: dashed; }
 .research-gradient-key .gradient-uniform { color: var(--research-muted); border-top-style: dotted; }
+
+.research-detailed-results {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.research-detailed-results > summary {
+  color: var(--research-ink);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.research-detailed-stack {
+  display: grid;
+  gap: 18px;
+  padding-top: 12px;
+}
