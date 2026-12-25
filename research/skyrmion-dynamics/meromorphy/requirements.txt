@@ -1,0 +1,6 @@
+# Verified on Linux x86-64, CPython 3.12.16.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+Pillow==13.0.0
+spirit==2.2.0

@@ -1,0 +1,1327 @@
+{
+  "cells": 54,
+  "trajectories": 624,
+  "base_count": 424,
+  "primary": {
+    "unresolved": 355,
+    "interior": 269
+  },
+  "final": {
+    "unresolved": 248,
+    "interior": 376
+  },
+  "null_count": 16,
+  "fine_audit": {
+    "n": 18,
+    "positive_witnesses": 2,
+    "prior_verified_conflicts": 0,
+    "promoted": 0
+  },
+  "nulls_with_persistent_net_charge": 16,
+  "area_no_verified_majority": 0.25180813552154524,
+  "fitted_mean_unattributed": 0.26247240651266884,
+  "metadata": {
+    "20": {
+      "degree": 2,
+      "anchor_count": 39,
+      "anchor_fit_converged": true,
+      "legacy_blocked_field_brier": [
+        0.28822151728911566,
+        0.2780619680154365
+      ],
+      "independent_target_brier": [
+        0.31404775730928886,
+        0.3117714008202471
+      ],
+      "legacy_coefficients": [
+        [
+          -1.2212466200953238,
+          -3.5830301715767727,
+          -3.3205599764624276
+        ],
+        [
+          0.675105277883161,
+          2.772257702277884,
+          1.8647468539696632
+        ],
+        [
+          5.006738344905348,
+          -2.2937520353236627,
+          -1.2082323829110582
+        ],
+        [
+          0.2471024840332689,
+          0.09395188650265437,
+          -0.10128300610357892
+        ],
+        [
+          0.4976528556672024,
+          0.3970185381930016,
+          0.07990933330944078
+        ],
+        [
+          -0.6475704351482554,
+          -0.9032027629455993,
+          -0.4507194494298923
+        ]
+      ],
+      "pooled_coefficients": [
+        [
+          -1.1334258358559985,
+          -3.905729079070265,
+          -3.243284075087032
+        ],
+        [
+          0.5785559475562947,
+          3.333156729558923,
+          2.276611684108918
+        ],
+        [
+          6.294906118940325,
+          -2.8093120675742487,
+          -1.3345733280199452
+        ],
+        [
+          0.32077144967140003,
+          0.4421974422214564,
+          0.12034145852482869
+        ],
+        [
+          0.5445001186750271,
+          0.2305883442192413,
+          -0.08957059671255353
+        ],
+        [
+          -0.592179453096215,
+          -1.1539627937601011,
+          -0.48929652199891965
+        ]
+      ],
+      "validation_trajectories": 140,
+      "prior_trajectories": 206,
+      "maximum_observed_edge_fraction": 1.0
+    },
+    "40": {
+      "degree": 2,
+      "anchor_count": 30,
+      "anchor_fit_converged": true,
+      "legacy_blocked_field_brier": [
+        0.35621322104612835,
+        0.347660610408447
+      ],
+      "independent_target_brier": [
+        0.5925041369743196,
+        0.5512298881665065
+      ],
+      "legacy_coefficients": [
+        [
+          2.0047779967012267,
+          -2.9800896445591105,
+          -0.8062162682107447
+        ],
+        [
+          1.1818775690280612,
+          2.9624024592723575,
+          1.2201726475289174
+        ],
+        [
+          4.719036775700399,
+          -1.3576873612849734,
+          -1.5285735912691107
+        ]
+      ],
+      "pooled_coefficients": [
+        [
+          1.6502761038034948,
+          -4.48226504138273,
+          -1.5971673399374864
+        ],
+        [
+          1.180272572185886,
+          3.9018919798741654,
+          1.635538056897408
+        ],
+        [
+          5.353440106565708,
+          -1.2328177141458971,
+          -0.5640873832928412
+        ],
+        [
+          0.6160067045567043,
+          0.9538994723018626,
+          2.0282948265059844
+        ],
+        [
+          -0.05871623438124327,
+          0.09269046949308715,
+          0.27878853176264157
+        ],
+        [
+          -0.8523388015790657,
+          -1.0742751849808638,
+          -0.12251512231085256
+        ]
+      ],
+      "validation_trajectories": 260,
+      "prior_trajectories": 286,
+      "maximum_observed_edge_fraction": 0.65
+    },
+    "60": {
+      "degree": 1,
+      "blocked_field_brier": [
+        0.20268249452314724,
+        0.19972794138930766
+      ],
+      "anchor_count": 31,
+      "anchor_fit_converged": true,
+      "pooled_coefficients": [
+        [
+          5.955154727864765,
+          -1.5806891473723819,
+          3.7677927322411047
+        ],
+        [
+          -0.372326863932577,
+          0.028721702085341656,
+          0.14550828171287514
+        ],
+        [
+          1.659026922087164,
+          0.1596854193188953,
+          -2.722329353155152
+        ]
+      ],
+      "edge_contour_eligible": false
+    }
+  },
+  "matched_coordinates": [
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 4.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 16,
+          "unresolved": 8
+        },
+        "60": {
+          "unresolved": 16,
+          "interior": 4
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 10,
+        "skyrmion \u2192 interior": 3,
+        "unresolved \u2192 unresolved": 6,
+        "unresolved \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 4.5,
+      "counts": {
+        "60": {
+          "unresolved": 6,
+          "interior": 2
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 5.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 2,
+          "unresolved": 2
+        },
+        "60": {
+          "unresolved": 6,
+          "interior": 14
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 1,
+        "unresolved \u2192 unresolved": 1,
+        "unresolved \u2192 interior": 1,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 5.5,
+      "counts": {
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 6.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "interior": 3,
+          "skyrmion": 1
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 3,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 6.5,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 2,
+          "skyrmion": 2
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 7.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.0,
+      "field_T": 8.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.005,
+      "field_T": 4.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 1,
+          "unresolved": 3
+        },
+        "60": {
+          "unresolved": 19,
+          "interior": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 1,
+        "unresolved \u2192 unresolved": 3
+      }
+    },
+    {
+      "torque_equiv_T": 0.005,
+      "field_T": 5.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 3,
+          "unresolved": 1
+        },
+        "60": {
+          "unresolved": 6,
+          "interior": 14
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 2,
+        "unresolved \u2192 unresolved": 1,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.005,
+      "field_T": 6.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "interior": 3,
+          "skyrmion": 1
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 3,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.005,
+      "field_T": 6.5,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 2,
+          "skyrmion": 2
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.005,
+      "field_T": 7.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.005,
+      "field_T": 8.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.1,
+      "field_T": 4.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 2,
+          "unresolved": 2
+        },
+        "60": {
+          "unresolved": 19,
+          "interior": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 2,
+        "unresolved \u2192 unresolved": 2
+      }
+    },
+    {
+      "torque_equiv_T": 0.1,
+      "field_T": 5.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 3,
+          "unresolved": 1
+        },
+        "60": {
+          "unresolved": 10,
+          "interior": 10
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 3,
+        "unresolved \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.1,
+      "field_T": 6.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "interior": 3,
+          "skyrmion": 1
+        },
+        "60": {
+          "unresolved": 1,
+          "interior": 7
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 unresolved": 1,
+        "interior \u2192 interior": 2,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.1,
+      "field_T": 6.5,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 2,
+          "skyrmion": 2
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.1,
+      "field_T": 7.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.1,
+      "field_T": 8.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.2,
+      "field_T": 5.55,
+      "counts": {
+        "40": {
+          "skyrmion": 5,
+          "unresolved": 1
+        },
+        "60": {
+          "interior": 16,
+          "unresolved": 4
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 interior": 3,
+        "unresolved \u2192 unresolved": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 4.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 4
+        },
+        "60": {
+          "interior": 1,
+          "unresolved": 7
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 interior": 1,
+        "skyrmion \u2192 unresolved": 3
+      }
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 4.5,
+      "counts": {
+        "60": {
+          "unresolved": 11,
+          "interior": 9
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 5.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 4
+        },
+        "60": {
+          "unresolved": 8,
+          "interior": 12
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 2,
+        "skyrmion \u2192 interior": 2
+      }
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 5.5,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 6.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "interior": 3,
+          "skyrmion": 1
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 3,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 6.5,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 1,
+          "skyrmion": 3
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 3,
+        "interior \u2192 unresolved": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 7.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.3,
+      "field_T": 8.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 4.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 19,
+          "unresolved": 5
+        },
+        "60": {
+          "unresolved": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 7,
+        "unresolved \u2192 unresolved": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 4.5,
+      "counts": {
+        "60": {
+          "interior": 6,
+          "unresolved": 14
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 5.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "skyrmion": 3,
+          "interior": 1
+        },
+        "60": {
+          "unresolved": 8,
+          "interior": 12
+        }
+      },
+      "paired_40_60_counts": {
+        "skyrmion \u2192 unresolved": 1,
+        "skyrmion \u2192 interior": 2,
+        "interior \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 5.5,
+      "counts": {
+        "60": {
+          "interior": 6,
+          "unresolved": 2
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 6.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "skyrmion": 4
+        },
+        "40": {
+          "interior": 3,
+          "skyrmion": 1
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 3,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 6.5,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 2,
+          "skyrmion": 2
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 7.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 6,
+          "unresolved": 2
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 3,
+        "interior \u2192 unresolved": 1
+      }
+    },
+    {
+      "torque_equiv_T": 0.6,
+      "field_T": 8.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 4.0,
+      "counts": {
+        "0": {
+          "edge": 1
+        },
+        "20": {
+          "edge": 9,
+          "unresolved": 1
+        },
+        "40": {
+          "unresolved": 8,
+          "skyrmion": 1,
+          "edge": 1
+        },
+        "60": {
+          "unresolved": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "unresolved \u2192 unresolved": 2,
+        "skyrmion \u2192 unresolved": 1,
+        "edge \u2192 unresolved": 1
+      }
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 4.5,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "60": {
+          "unresolved": 8
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 5.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "unresolved": 1,
+          "skyrmion": 2,
+          "edge": 1
+        },
+        "40": {
+          "unresolved": 1,
+          "interior": 1,
+          "skyrmion": 1,
+          "edge": 1
+        },
+        "60": {
+          "unresolved": 11,
+          "interior": 9
+        }
+      },
+      "paired_40_60_counts": {
+        "unresolved \u2192 unresolved": 1,
+        "interior \u2192 interior": 1,
+        "skyrmion \u2192 interior": 1,
+        "edge \u2192 unresolved": 1
+      }
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 5.5,
+      "counts": {
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 15,
+          "unresolved": 5
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 1,
+        "interior \u2192 unresolved": 3
+      }
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 6.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "interior": 2,
+          "skyrmion": 2
+        },
+        "40": {
+          "interior": 3,
+          "skyrmion": 1
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 2,
+        "interior \u2192 unresolved": 1,
+        "skyrmion \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 6.5,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "interior": 2,
+          "skyrmion": 2
+        },
+        "40": {
+          "interior": 3,
+          "unresolved": 1
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 3,
+        "unresolved \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 7.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 1.0,
+      "field_T": 8.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 4.0,
+      "counts": {
+        "0": {
+          "edge": 1
+        },
+        "20": {
+          "edge": 4
+        },
+        "40": {
+          "edge": 11,
+          "unresolved": 17,
+          "interior": 1,
+          "skyrmion": 1
+        },
+        "60": {
+          "unresolved": 20
+        }
+      },
+      "paired_40_60_counts": {
+        "edge \u2192 unresolved": 8,
+        "unresolved \u2192 unresolved": 11,
+        "interior \u2192 unresolved": 1
+      }
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 4.25,
+      "counts": {
+        "40": {
+          "edge": 13,
+          "unresolved": 7
+        },
+        "60": {
+          "unresolved": 20
+        }
+      },
+      "paired_40_60_counts": {
+        "edge \u2192 unresolved": 13,
+        "unresolved \u2192 unresolved": 7
+      }
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 4.5,
+      "counts": {
+        "0": {
+          "edge": 1
+        },
+        "20": {
+          "edge": 3,
+          "unresolved": 1
+        },
+        "40": {
+          "unresolved": 4
+        },
+        "60": {
+          "unresolved": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "unresolved \u2192 unresolved": 4
+      }
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 5.0,
+      "counts": {
+        "0": {
+          "edge": 1
+        },
+        "60": {
+          "interior": 9,
+          "unresolved": 11
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 5.5,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "interior": 1,
+          "edge": 2,
+          "skyrmion": 1
+        },
+        "40": {
+          "interior": 2,
+          "unresolved": 2
+        },
+        "60": {
+          "interior": 6,
+          "unresolved": 2
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 2,
+        "unresolved \u2192 unresolved": 1,
+        "unresolved \u2192 interior": 1
+      }
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 6.0,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "60": {
+          "interior": 7,
+          "unresolved": 1
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 6.5,
+      "counts": {
+        "0": {
+          "skyrmion": 1
+        },
+        "20": {
+          "interior": 2,
+          "skyrmion": 2
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 7.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {}
+    },
+    {
+      "torque_equiv_T": 1.2,
+      "field_T": 8.0,
+      "counts": {
+        "0": {
+          "interior": 1
+        },
+        "20": {
+          "interior": 4
+        },
+        "40": {
+          "interior": 4
+        },
+        "60": {
+          "interior": 8
+        }
+      },
+      "paired_40_60_counts": {
+        "interior \u2192 interior": 4
+      }
+    }
+  ]
+}

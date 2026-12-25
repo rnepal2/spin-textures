@@ -1,0 +1,34 @@
+{
+  "images": {
+    "breathing-delay-windows.png": {
+      "shape": [
+        650,
+        1085,
+        4
+      ],
+      "pixel_sha256": "2bb7894d80573bccde44b930ccc44b4c33a1dde6b114ca8e82187f3770cdd693"
+    },
+    "stability-atlas-mobile.png": {
+      "shape": [
+        2880,
+        1136,
+        4
+      ],
+      "pixel_sha256": "3b4b2818c67458d470c7baf1009bef0b365872fd29c3bdfa4650ff8e4c43a27f"
+    }
+  },
+  "movies": {
+    "pulse-timing.mp4": {
+      "frames": 265,
+      "ordered_frame_hash_sha256": "b43414a70fb3a0fd413772b837b4f0679b345b00c6422351aa707fda2eb57fbf"
+    },
+    "smooth-deformation.mp4": {
+      "frames": 120,
+      "ordered_frame_hash_sha256": "deb5e6711690a6de1d088a9f7b618357523cf3f6c4cac9c8e94d5e27166ced8e"
+    },
+    "transport-and-escape.mp4": {
+      "frames": 303,
+      "ordered_frame_hash_sha256": "93517d9bf68107fe6330609ad6f4a88f05814256488d4a91ac61a043389d8944"
+    }
+  }
+}

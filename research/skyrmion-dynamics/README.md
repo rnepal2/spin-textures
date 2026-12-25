@@ -55,3 +55,11 @@ python research/skyrmion-dynamics/export_research_pilots.py \
 The gates cover a first concrete test of each mechanism. Next validation: route-specific thermal prefactors or longer competing-risk ensembles in open strips, stack-specific torque calibration, and defect/edge combinations with a new saddle calculation. Do not use one saturated-film geometry to make universal switching claims.
 
 The [presentation evidence guide](FLIGHT_PRESENTATION_RESULTS.md) indexes the extended waveform, transport, thermal, defect and phase checks, with limits for each figure and replay.
+
+## Meromorphy article companion
+
+[Topological protection in skyrmions: how strong is it?](meromorphy/README.md)
+provides a standalone command-line workflow for the article's experiments,
+including frozen numerical evidence, input configurations, figure and movie
+generation, and selected simulation replays. It does not modify the website
+or replace the research gates above.

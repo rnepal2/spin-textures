@@ -1,0 +1,5 @@
+build/
+outputs/
+.venv/
+*.so
+__pycache__/
